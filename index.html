@@ -180,7 +180,7 @@ th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
     if(!document.getElementById('u').value.trim()||!p.value){msg.textContent='Enter your username and password.';return;}
     if(document.getElementById('c').value.trim().toLowerCase()!==code.toLowerCase()){msg.textContent='Captcha does not match. Try the new code.';gen();document.getElementById('c').value='';return;}
     window.nkLogin(document.getElementById('u').value.trim(),p.value).then(function(ok){
-      if(!ok){msg.textContent='Wrong username or password.';gen();document.getElementById('c').value='';}else{msg.textContent='';}
+      if(!ok){msg.textContent=window.nkErr||'Wrong username or password.';gen();document.getElementById('c').value='';}else{msg.textContent='';}
     });
   });
 })();
@@ -295,7 +295,7 @@ th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
   <div class="tabs" id="tabs" role="tablist"></div>
   <div class="pane" id="pane"></div>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"></script>
 <script>
 /* ---------- Supabase: login, sub users, data ---------- */
 (function(){
@@ -312,11 +312,11 @@ th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
     if(!r.error)return r.data&&r.data.error?r.data.error:null;
     var c=r.error.context;return c&&c.json?c.json().then(function(j){return j.error||r.error.message},function(){return r.error.message}):r.error.message})}
 
-  window.nkLogin=function(u,p){
+  window.nkLogin=function(u,p){window.nkErr='';
     if(!sb||SUPABASE_URL.indexOf('PASTE')===0){console.error('Supabase URL/key not set');return Promise.resolve(false)}
     return sb.auth.signInWithPassword({email:em(u),password:p}).then(function(r){
-      if(r.error)return false;
-      return prof().then(function(x){if(!x){sb.auth.signOut();return false}P=x;show();return true})});
+      if(r.error){window.nkErr=r.error.message;return false}
+      return prof().then(function(x){if(!x){window.nkErr='Login worked but your profile was not found.';sb.auth.signOut();return false}P=x;show();return true})});
   };
 
   function show(){
