@@ -54,9 +54,6 @@ label{display:block;font-size:13px;font-weight:600;margin:12px 0 6px}
   padding:0 40px 0 38px;font:inherit;font-size:14px;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s}
 .f input:focus-visible{border-color:var(--gold-d);box-shadow:0 0 0 3px rgba(185,141,68,.28)}
 .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--muted);width:32px;height:32px;cursor:pointer;border-radius:8px}
-.cap{display:grid;grid-template-columns:1fr 104px 44px;gap:8px;align-items:center}
-.cap .f input{background:var(--panel)}
-#capCanvas{width:104px;height:42px;border-radius:8px;border:1px dashed #c9b48a;display:block}
 .icon-btn{height:42px;border:1px solid var(--line);background:var(--panel);border-radius:10px;cursor:pointer;color:var(--ink);font-size:16px}
 .row{display:flex;justify-content:space-between;align-items:center;margin:12px 0 14px;font-size:14px}
 .row label{display:flex;align-items:center;gap:8px;margin:0;font-weight:500;cursor:pointer}
@@ -138,12 +135,6 @@ th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
           <input id="p" type="password" autocomplete="current-password" placeholder="Enter password">
           <button class="eye" type="button" id="eye" aria-label="Show password">👁</button>
         </div>
-        <label for="c">Captcha</label>
-        <div class="cap">
-          <div class="f"><input id="c" type="text" autocomplete="off" placeholder="Enter code" style="padding-left:14px"></div>
-          <canvas id="capCanvas" width="208" height="84" aria-label="Captcha image"></canvas>
-          <button class="icon-btn" type="button" id="rf" aria-label="New captcha">↻</button>
-        </div>
         <div class="row">
           <label><input type="checkbox" id="rm"> Remember me</label>
           <a href="#forgot">Forgot password?</a>
@@ -159,28 +150,15 @@ th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-/* ---------- captcha + form ---------- */
+/* ---------- login form ---------- */
 (function(){
-  var cv=document.getElementById('capCanvas'),x=cv.getContext('2d'),code='';
-  function gen(){
-    var s='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';code='';
-    for(var i=0;i<5;i++)code+=s[Math.floor(Math.random()*s.length)];
-    x.fillStyle='#f6ecd9';x.fillRect(0,0,208,84);
-    for(i=0;i<7;i++){x.strokeStyle='rgba(190,150,90,.5)';x.lineWidth=1.5;x.beginPath();x.moveTo(Math.random()*208,Math.random()*84);x.lineTo(Math.random()*208,Math.random()*84);x.stroke();}
-    x.font='italic bold 34px "Courier New",monospace';x.fillStyle='#b3261e';x.textBaseline='middle';
-    for(i=0;i<5;i++){x.save();x.translate(20+i*36,44+(Math.random()*10-5));x.rotate((Math.random()-.5)*.35);x.fillText(code[i],0,0);x.restore();}
-  }
-  gen();
-  document.getElementById('rf').onclick=gen;
-  var p=document.getElementById('p');
+  var p=document.getElementById('p'),msg=document.getElementById('msg');
   document.getElementById('eye').onclick=function(){var h=p.type==='password';p.type=h?'text':'password';this.setAttribute('aria-label',h?'Hide password':'Show password');};
-  var msg=document.getElementById('msg');
   document.getElementById('lf').addEventListener('submit',function(e){
     e.preventDefault();msg.className='msg';
     if(!document.getElementById('u').value.trim()||!p.value){msg.textContent='Enter your username and password.';return;}
-    if(document.getElementById('c').value.trim().toLowerCase()!==code.toLowerCase()){msg.textContent='Captcha does not match. Try the new code.';gen();document.getElementById('c').value='';return;}
     window.nkLogin(document.getElementById('u').value.trim(),p.value).then(function(ok){
-      if(!ok){msg.textContent=window.nkErr||'Wrong username or password.';gen();document.getElementById('c').value='';}else{msg.textContent='';}
+      msg.textContent=ok?'':(window.nkErr||'Wrong username or password.');
     });
   });
 })();
@@ -296,6 +274,7 @@ th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
   <div class="pane" id="pane"></div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"></script>
+<script>window.supabase||document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"><\/script>')</script>
 <script>
 /* ---------- Supabase: login, sub users, data ---------- */
 (function(){
@@ -313,7 +292,7 @@ th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
     var c=r.error.context;return c&&c.json?c.json().then(function(j){return j.error||r.error.message},function(){return r.error.message}):r.error.message})}
 
   window.nkLogin=function(u,p){window.nkErr='';
-    if(!sb||SUPABASE_URL.indexOf('PASTE')===0){console.error('Supabase URL/key not set');return Promise.resolve(false)}
+    if(!sb||SUPABASE_URL.indexOf('PASTE')===0){window.nkErr='Setup problem: Supabase library did not load. Check internet and reload.';console.error('Supabase not ready');return Promise.resolve(false)}
     return sb.auth.signInWithPassword({email:em(u),password:p}).then(function(r){
       if(r.error){window.nkErr=r.error.message;return false}
       return prof().then(function(x){if(!x){window.nkErr='Login worked but your profile was not found.';sb.auth.signOut();return false}P=x;show();return true})});
