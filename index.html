@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Nirikshak – Login</title>
+<meta name="claude:search" content="Login page for Nirikshak, a vehicle tracking and monitoring system for mineral transport in Gujarat. The left side is a live 3D night scene of dump trucks driving a winding road with glowing gold route pins. The right side has a username, password, captcha form and a vehicle status button.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#d9ae62; --gold-d:#8a6a2d; --gold-dd:#6f5222;
+  --panel:#ffffff; --page:#f3f4f7; --ink:#1b2230; --muted:#6b7385; --line:#dfe3ea; --field:#e9efff; --err:#c0392b;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--panel:#1a2030;--page:#12161f;--ink:#eef1f7;--muted:#9aa4b8;--line:#2d3550;--field:#222b44;--gold-d:#b98d44;}
+}
+:root[data-theme="dark"]{--panel:#1a2030;--page:#12161f;--ink:#eef1f7;--muted:#9aa4b8;--line:#2d3550;--field:#222b44;--gold-d:#b98d44;}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--page);color:var(--ink);min-height:100vh}
+.shell{display:grid;grid-template-columns:1.15fr 1fr;min-height:100vh}
+
+/* left: live 3D */
+.hero{position:relative;overflow:hidden;background:#0e141d;color:#fff;min-height:100vh}
+#stage{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(14,20,29,.85) 0%,rgba(14,20,29,0) 38%,rgba(14,20,29,0) 72%,rgba(14,20,29,.9) 100%)}
+.copy{position:absolute;z-index:2;left:clamp(24px,5vw,64px);top:clamp(24px,5vh,56px);right:24px}
+.gov{display:flex;align-items:center;gap:12px;margin-bottom:clamp(28px,8vh,84px)}
+.seal{width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--gold-d);font-weight:800;font-size:13px}
+.gov small{font-size:13px;color:#b9c1d0;font-weight:500;line-height:1.3}
+.copy h1{font-size:clamp(28px,3.4vw,44px);line-height:1.12;font-weight:700;letter-spacing:-.02em;max-width:520px}
+.copy p{margin-top:16px;color:#c3cad8;font-size:15px;line-height:1.55;max-width:420px}
+.feats{position:absolute;z-index:2;left:0;right:0;bottom:clamp(20px,4vh,40px);display:flex;justify-content:center;gap:0;padding:0 24px}
+.feat{flex:1;max-width:160px;text-align:center;font-size:13px;font-weight:600;padding:0 10px;border-left:1px solid rgba(255,255,255,.14)}
+.feat:first-child{border-left:0}
+.feat i{display:grid;place-items:center;width:40px;height:40px;margin:0 auto 10px;border-radius:50%;font-style:normal;
+  background:rgba(217,174,98,.16);border:1px solid rgba(217,174,98,.45);color:var(--gold);font-size:17px}
+
+/* right: form */
+.side{display:grid;place-items:center;padding:32px 24px;background:
+  radial-gradient(rgba(120,130,150,.18) 1px,transparent 1.2px) 0 0/22px 22px,var(--page)}
+.card{width:100%;max-width:412px;background:var(--panel);border-radius:6px;padding:26px 30px 30px;box-shadow:0 14px 44px rgba(20,30,50,.12)}
+.logo{display:flex;justify-content:center;align-items:center;gap:12px;margin-bottom:22px;font-weight:500;letter-spacing:.16em;font-size:22px}
+.logo span{width:1px;height:28px;background:var(--ink);opacity:.5}
+.logo b{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#c084fc,#f0abfc);display:grid;place-items:center;font-size:16px}
+h2{font-size:26px;font-weight:700;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:14px;margin:4px 0 18px}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 6px}
+.f{position:relative}
+.f svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--muted)}
+.f input[type=text],.f input[type=password]{width:100%;height:42px;border:1px solid var(--line);border-radius:10px;background:var(--field);
+  padding:0 40px 0 38px;font:inherit;font-size:14px;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s}
+.f input:focus-visible{border-color:var(--gold-d);box-shadow:0 0 0 3px rgba(185,141,68,.28)}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--muted);width:32px;height:32px;cursor:pointer;border-radius:8px}
+.cap{display:grid;grid-template-columns:1fr 104px 44px;gap:8px;align-items:center}
+.cap .f input{background:var(--panel)}
+#capCanvas{width:104px;height:42px;border-radius:8px;border:1px dashed #c9b48a;display:block}
+.icon-btn{height:42px;border:1px solid var(--line);background:var(--panel);border-radius:10px;cursor:pointer;color:var(--ink);font-size:16px}
+.row{display:flex;justify-content:space-between;align-items:center;margin:12px 0 14px;font-size:14px}
+.row label{display:flex;align-items:center;gap:8px;margin:0;font-weight:500;cursor:pointer}
+.row a{color:var(--gold-dd);font-weight:600;text-decoration:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .row a{color:var(--gold)}}
+.row a:hover{text-decoration:underline}
+.go{width:100%;height:44px;border:0;border-radius:10px;cursor:pointer;font:inherit;font-weight:700;font-size:15px;color:#fff;
+  background:linear-gradient(180deg,#9a763a,#7a5a27);box-shadow:0 6px 16px rgba(122,90,39,.35);transition:transform .15s,filter .15s}
+.go:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.go:focus-visible,.alt:focus-visible,.icon-btn:focus-visible,.eye:focus-visible{outline:3px solid rgba(185,141,68,.6);outline-offset:2px}
+.or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px;margin:14px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.alt{width:100%;height:42px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.alt:hover{background:var(--field)}
+.msg{min-height:18px;font-size:13px;margin-top:10px;color:var(--err);font-weight:600}
+.msg.ok{color:#2e7d32}
+
+@media (max-width:860px){
+  .shell{grid-template-columns:1fr}
+  .hero{min-height:420px;height:52vh}
+  .feats{display:none}
+  .copy p{display:none}
+}
+.app{display:none;min-height:100vh;background:var(--page)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px clamp(16px,4vw,40px);background:#0e141d;color:#fff}
+.bar b{letter-spacing:.14em;font-weight:600}
+.bar span{color:#b9c1d0;font-size:14px;margin-right:12px}
+.bar button{border:1px solid rgba(255,255,255,.3);background:none;color:#fff;border-radius:8px;padding:7px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:16px clamp(16px,4vw,40px) 0}
+.tab{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:9px 16px;font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.tab[aria-selected=true]{background:var(--gold-d);border-color:var(--gold-d);color:#fff}
+.pane{margin:16px clamp(16px,4vw,40px) 40px;background:var(--panel);border-radius:10px;padding:24px;max-width:880px;box-shadow:0 10px 30px rgba(20,30,50,.1)}
+.pane h3{font-size:18px;margin-bottom:14px}
+.fr{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.pane input[type=text],.pane input[type=password],.pane select{flex:1;min-width:160px;height:42px;border:1px solid var(--line);border-radius:10px;background:var(--field);padding:0 12px;font:inherit;color:var(--ink)}
+.pane input:focus-visible,.pane select:focus-visible,.tab:focus-visible,.bar button:focus-visible{outline:3px solid rgba(185,141,68,.6);outline-offset:2px}
+.rt{display:flex;gap:18px;flex-wrap:wrap;margin:6px 0 16px;font-size:14px}
+.rt label{display:flex;gap:7px;align-items:center;margin:0;font-weight:500}
+.pane .go{width:auto;padding:0 22px}
+.tw{overflow-x:auto;margin-top:22px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+.del{border:1px solid var(--line);background:var(--panel);color:var(--err);border-radius:8px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.note{color:var(--muted);font-size:14px;line-height:1.5}
+.say{min-height:20px;margin:10px 0 0;font-size:13px;font-weight:600;color:#2e7d32}
+.say.bad{color:var(--err)}
+</style>
+</head>
+<body>
+<main class="shell">
+  <section class="hero" aria-label="Live 3D view of vehicle tracking">
+    <canvas id="stage" aria-hidden="true"></canvas>
+    <div class="copy">
+      <h1>Vehicle Tracking &amp; Monitoring System</h1>
+      <p>One place to follow mineral transport vehicles across Gujarat, from live location to completed trips.</p>
+    </div>
+    <div class="feats">
+      <div class="feat"><i>◉</i>Real-time Location</div>
+      <div class="feat"><i>⇄</i>Route Tracking</div>
+      <div class="feat"><i>↺</i>Trip History</div>
+      <div class="feat"><i>⛨</i>Safe &amp; Efficient Transport</div>
+    </div>
+  </section>
+
+  <section class="side">
+    <div class="card">
+      <div class="logo">NIRIKSHAK <span></span><b>🚚</b></div>
+      <h2>Welcome back</h2>
+      <p class="sub">Login to your Nirikshak account</p>
+      <form id="lf" novalidate>
+        <label for="u">Username</label>
+        <div class="f">
+          <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.5"/><path d="M3.5 21a8.5 8.5 0 0 1 17 0z"/></svg>
+          <input id="u" type="text" autocomplete="username" placeholder="Enter username">
+        </div>
+        <label for="p">Password</label>
+        <div class="f">
+          <svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          <input id="p" type="password" autocomplete="current-password" placeholder="Enter password">
+          <button class="eye" type="button" id="eye" aria-label="Show password">👁</button>
+        </div>
+        <label for="c">Captcha</label>
+        <div class="cap">
+          <div class="f"><input id="c" type="text" autocomplete="off" placeholder="Enter code" style="padding-left:14px"></div>
+          <canvas id="capCanvas" width="208" height="84" aria-label="Captcha image"></canvas>
+          <button class="icon-btn" type="button" id="rf" aria-label="New captcha">↻</button>
+        </div>
+        <div class="row">
+          <label><input type="checkbox" id="rm"> Remember me</label>
+          <a href="#forgot">Forgot password?</a>
+        </div>
+        <button class="go" type="submit">Login →</button>
+        <div class="msg" id="msg" role="alert"></div>
+      </form>
+      <div class="or">OR</div>
+      <button class="alt" type="button">🚚 Check your vehicle’s status</button>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ---------- captcha + form ---------- */
+(function(){
+  var cv=document.getElementById('capCanvas'),x=cv.getContext('2d'),code='';
+  function gen(){
+    var s='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';code='';
+    for(var i=0;i<5;i++)code+=s[Math.floor(Math.random()*s.length)];
+    x.fillStyle='#f6ecd9';x.fillRect(0,0,208,84);
+    for(i=0;i<7;i++){x.strokeStyle='rgba(190,150,90,.5)';x.lineWidth=1.5;x.beginPath();x.moveTo(Math.random()*208,Math.random()*84);x.lineTo(Math.random()*208,Math.random()*84);x.stroke();}
+    x.font='italic bold 34px "Courier New",monospace';x.fillStyle='#b3261e';x.textBaseline='middle';
+    for(i=0;i<5;i++){x.save();x.translate(20+i*36,44+(Math.random()*10-5));x.rotate((Math.random()-.5)*.35);x.fillText(code[i],0,0);x.restore();}
+  }
+  gen();
+  document.getElementById('rf').onclick=gen;
+  var p=document.getElementById('p');
+  document.getElementById('eye').onclick=function(){var h=p.type==='password';p.type=h?'text':'password';this.setAttribute('aria-label',h?'Hide password':'Show password');};
+  var msg=document.getElementById('msg');
+  document.getElementById('lf').addEventListener('submit',function(e){
+    e.preventDefault();msg.className='msg';
+    if(!document.getElementById('u').value.trim()||!p.value){msg.textContent='Enter your username and password.';return;}
+    if(document.getElementById('c').value.trim().toLowerCase()!==code.toLowerCase()){msg.textContent='Captcha does not match. Try the new code.';gen();document.getElementById('c').value='';return;}
+    window.nkLogin(document.getElementById('u').value.trim(),p.value).then(function(ok){
+      if(!ok){msg.textContent='Wrong username or password.';gen();document.getElementById('c').value='';}else{msg.textContent='';}
+    });
+  });
+})();
+
+/* ---------- live 3D scene ---------- */
+(function(){
+  if(!window.THREE)return;
+  var cvs=document.getElementById('stage'),hero=cvs.parentElement;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var R=new THREE.WebGLRenderer({canvas:cvs,antialias:true,alpha:false});
+  R.setPixelRatio(Math.min(devicePixelRatio,2));R.setClearColor(0x0e141d);
+  var S=new THREE.Scene();S.fog=new THREE.Fog(0x0e141d,16,46);
+  var cam=new THREE.PerspectiveCamera(42,1,.1,100);
+  var GOLD=0xd9ae62;
+  S.add(new THREE.AmbientLight(0x6f7f99,.9));
+  var sun=new THREE.DirectionalLight(0xbfd0ff,.8);sun.position.set(-6,10,6);S.add(sun);
+  var warm=new THREE.PointLight(GOLD,1.4,22);warm.position.set(0,4,2);S.add(warm);
+
+  /* ground + contour rings */
+  var g=new THREE.Mesh(new THREE.PlaneGeometry(90,90),new THREE.MeshStandardMaterial({color:0x151d29,roughness:1}));
+  g.rotation.x=-Math.PI/2;S.add(g);
+  var rings=[];
+  for(var i=1;i<=9;i++){
+    var m=new THREE.Mesh(new THREE.RingGeometry(i*2.1,i*2.1+.025,96),new THREE.MeshBasicMaterial({color:GOLD,transparent:true,opacity:.16,side:2}));
+    m.rotation.x=-Math.PI/2;m.position.set(7,.02,-6);S.add(m);rings.push(m);
+  }
+
+  /* hills */
+  var hm=new THREE.MeshStandardMaterial({color:0x1d2736,flatShading:true,roughness:1});
+  [[-13,-9,5,6],[-6,-14,4,7],[10,-12,5,8],[16,-4,4,5],[-17,-3,4,5]].forEach(function(h){
+    var c=new THREE.Mesh(new THREE.ConeGeometry(h[2],h[3],5),hm);c.position.set(h[0],h[3]/2-.2,h[1]);c.rotation.y=Math.random()*3;S.add(c);
+  });
+
+  /* road */
+  var curve=new THREE.CatmullRomCurve3([[-15,0,3],[-9,0,5],[-3,0,2],[2,0,4.5],[7,0,1],[10,0,-4],[6,0,-8],[-2,0,-9]].map(function(a){return new THREE.Vector3(a[0],a[1],a[2]);}));
+  var N=220,pos=[],idx=[],W=1.5;
+  for(i=0;i<=N;i++){
+    var t=i/N,p=curve.getPoint(t),tg=curve.getTangent(t),nx=-tg.z,nz=tg.x;
+    pos.push(p.x+nx*W,.03,p.z+nz*W,p.x-nx*W,.03,p.z-nz*W);
+    if(i<N){var a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2);}
+  }
+  var rg=new THREE.BufferGeometry();rg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));rg.setIndex(idx);rg.computeVertexNormals();
+  S.add(new THREE.Mesh(rg,new THREE.MeshStandardMaterial({color:0x0b0f16,roughness:.9,side:2})));
+  var dots=[];for(i=0;i<=120;i++){var q=curve.getPoint(i/120);dots.push(q.x,.08,q.z);}
+  var dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.Float32BufferAttribute(dots,3));
+  S.add(new THREE.Points(dg,new THREE.PointsMaterial({color:0xcfd6e4,size:.07,transparent:true,opacity:.55})));
+  /* glowing route above the road */
+  var rt=curve.getPoints(160).map(function(v){return new THREE.Vector3(v.x,1.9,v.z);});
+  var rd=[];rt.forEach(function(v,k){if(k%2===0)rd.push(v.x,v.y,v.z);});
+  var rgm=new THREE.BufferGeometry();rgm.setAttribute('position',new THREE.Float32BufferAttribute(rd,3));
+  S.add(new THREE.Points(rgm,new THREE.PointsMaterial({color:GOLD,size:.12,transparent:true,opacity:.9})));
+
+  /* trucks + pins */
+  function truck(){
+    var gp=new THREE.Group();
+    var steel=new THREE.MeshStandardMaterial({color:0x3b4a60,roughness:.5,metalness:.3});
+    var bed=new THREE.MeshStandardMaterial({color:0xd9ae62,roughness:.55,metalness:.15});
+    var cab=new THREE.Mesh(new THREE.BoxGeometry(.7,.62,.95),steel);cab.position.set(1.0,.55,0);gp.add(cab);
+    var win=new THREE.Mesh(new THREE.BoxGeometry(.05,.28,.7),new THREE.MeshStandardMaterial({color:0x9fc3ff,emissive:0x2a4a80}));win.position.set(1.37,.7,0);gp.add(win);
+    var b=new THREE.Mesh(new THREE.BoxGeometry(1.8,.7,1.05),bed);b.position.set(-.1,.62,0);gp.add(b);
+    var load=new THREE.Mesh(new THREE.BoxGeometry(1.6,.18,.9),new THREE.MeshStandardMaterial({color:0x0a0a0c,roughness:1}));load.position.set(-.1,1.03,0);gp.add(load);
+    var wg=new THREE.CylinderGeometry(.26,.26,.2,14),wm=new THREE.MeshStandardMaterial({color:0x090a0d});
+    [[-.7,.5],[.1,.5],[1.1,.5],[-.7,-.5],[.1,-.5],[1.1,-.5]].forEach(function(w){var m=new THREE.Mesh(wg,wm);m.rotation.x=Math.PI/2;m.position.set(w[0],.26,w[1]);gp.add(m);});
+    var hl=new THREE.Mesh(new THREE.SphereGeometry(.07,8,8),new THREE.MeshBasicMaterial({color:0xfff3c4}));hl.position.set(1.37,.42,.3);gp.add(hl);
+    var hl2=hl.clone();hl2.position.z=-.3;gp.add(hl2);
+    gp.scale.setScalar(.85);return gp;
+  }
+  function pin(){
+    var gp=new THREE.Group(),mat=new THREE.MeshStandardMaterial({color:GOLD,emissive:0x8a6a2d,emissiveIntensity:.9});
+    var cone=new THREE.Mesh(new THREE.ConeGeometry(.2,.5,16),mat);cone.rotation.x=Math.PI;cone.position.y=.25;gp.add(cone);
+    var sph=new THREE.Mesh(new THREE.SphereGeometry(.22,16,16),mat);sph.position.y=.62;gp.add(sph);
+    var dot=new THREE.Mesh(new THREE.SphereGeometry(.08,8,8),new THREE.MeshBasicMaterial({color:0x0e141d}));dot.position.set(0,.62,.16);gp.add(dot);
+    return gp;
+  }
+  var fleet=[0.12,0.45,0.78].map(function(off,k){
+    var t=truck(),pn=pin(),pulse=new THREE.Mesh(new THREE.RingGeometry(.5,.56,40),new THREE.MeshBasicMaterial({color:GOLD,transparent:true,opacity:.6,side:2}));
+    pulse.rotation.x=-Math.PI/2;S.add(t);S.add(pn);S.add(pulse);return{t:t,pn:pn,pulse:pulse,off:off,sp:.011+k*.0018};
+  });
+
+  /* drifting dust */
+  var dp=[];for(i=0;i<140;i++)dp.push((Math.random()-.5)*34,Math.random()*7+.3,(Math.random()-.5)*26);
+  var dgm=new THREE.BufferGeometry();dgm.setAttribute('position',new THREE.Float32BufferAttribute(dp,3));
+  var dust=new THREE.Points(dgm,new THREE.PointsMaterial({color:GOLD,size:.05,transparent:true,opacity:.45}));S.add(dust);
+
+  var mx=0,my=0,tx=0,ty=0;
+  hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5;});
+  function size(){var w=hero.clientWidth,h=hero.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+  new ResizeObserver(size).observe(hero);size();
+
+  var tp=new THREE.Vector3(),tn=new THREE.Vector3(),clock=new THREE.Clock();
+  function frame(){
+    var dt=reduce?0:clock.getDelta(),el=clock.elapsedTime;
+    mx+=(tx-mx)*.04;my+=(ty-my)*.04;
+    cam.position.set(mx*5-1,8.2+my*2,15.5);cam.lookAt(0,2.6,0);
+    fleet.forEach(function(f){
+      f.off=(f.off+f.sp*dt*3)%1;
+      curve.getPoint(f.off,tp);curve.getPoint((f.off+.01)%1,tn);
+      f.t.position.copy(tp);f.t.lookAt(tn.x,tn.y,tn.z);f.t.rotateY(-Math.PI/2);
+      f.pn.position.set(tp.x,1.5+Math.sin(el*2+f.off*9)*.12,tp.z);f.pn.rotation.y=el;
+      f.pulse.position.set(tp.x,.05,tp.z);var s=1+((el*.8+f.off*5)%1)*1.6;f.pulse.scale.set(s,s,s);f.pulse.material.opacity=.6*(1-((el*.8+f.off*5)%1));
+    });
+    rings.forEach(function(r,k){r.material.opacity=.07+.12*Math.max(0,Math.sin(el*.9-k*.55));});
+    dust.rotation.y=el*.01;
+    if(hero.clientWidth)R.render(S,cam);
+    if(!reduce)requestAnimationFrame(frame);
+  }
+  if(reduce){clock.getDelta();frame();}else requestAnimationFrame(frame);
+})();
+</script>
+<div class="app" id="app">
+  <div class="bar"><b>NIRIKSHAK</b><div><span id="who"></span><button type="button" id="out">Logout</button></div></div>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="pane" id="pane"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+/* ---------- Supabase: login, sub users, data ---------- */
+(function(){
+  var SUPABASE_URL='https://afqgaeewsqoxiiedmqnw.supabase.co',SUPABASE_ANON_KEY='sb_publishable_gz6wp8uuxIgdq-huXXOw4Q_GQwvQ4WL';
+  var RT=[['settings','Settings'],['update','Update'],['bulk','Bulk upload']];
+  var $=function(i){return document.getElementById(i)},tab='',P=null,sb=null,rows=[];
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function em(u){return u.trim().toLowerCase()+'@nirikshak.local'}
+  function say(t,bad){var e=$('say');if(e){e.textContent=t;e.className='say'+(bad?' bad':'')}}
+  try{sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY)}catch(e){console.error(e)}
+  function prof(){return sb.auth.getUser().then(function(r){var u=r.data&&r.data.user;if(!u)return null;
+    return sb.from('profiles').select('*').eq('id',u.id).single().then(function(q){return q.data||null})})}
+  function call(b){return sb.functions.invoke('clever-api',{body:b}).then(function(r){
+    if(!r.error)return r.data&&r.data.error?r.data.error:null;
+    var c=r.error.context;return c&&c.json?c.json().then(function(j){return j.error||r.error.message},function(){return r.error.message}):r.error.message})}
+
+  window.nkLogin=function(u,p){
+    if(!sb||SUPABASE_URL.indexOf('PASTE')===0){console.error('Supabase URL/key not set');return Promise.resolve(false)}
+    return sb.auth.signInWithPassword({email:em(u),password:p}).then(function(r){
+      if(r.error)return false;
+      return prof().then(function(x){if(!x){sb.auth.signOut();return false}P=x;show();return true})});
+  };
+
+  function show(){
+    var sh=document.querySelector('.shell');
+    if(!P){$('app').style.display='none';sh.style.display='';return}
+    sh.style.display='none';$('app').style.display='block';
+    var adm=P.role==='admin',rt=adm?['settings','update','bulk']:P.rights;
+    $('who').textContent=P.username+' \u00b7 '+(adm?'Admin':'Sub user');
+    var t=RT.filter(function(r){return rt.indexOf(r[0])>-1});
+    if(adm)t.push(['users','Sub users']);
+    if(!t.some(function(r){return r[0]===tab}))tab=t.length?t[0][0]:'';
+    $('tabs').innerHTML=t.map(function(r){return '<button class="tab" role="tab" data-t="'+r[0]+'" aria-selected="'+(r[0]===tab)+'">'+r[1]+'</button>'}).join('');
+    pane();
+  }
+
+  function pane(){
+    var h='',S='<p class="say" id="say"></p>';
+    if(!tab)h='<h3>No access yet</h3><p class="note">Your admin has not given you any rights. Ask your admin to enable Settings, Update or Bulk upload for your ID.</p>';
+    else if(tab==='settings'){
+      h='<h3>Settings</h3><div class="fr"><input type="text" id="sl" placeholder="Speed alert limit (km/h)"><select id="rs"><option value="10">Refresh every 10 sec</option><option value="30">Refresh every 30 sec</option><option value="60">Refresh every 60 sec</option></select></div><button class="go" data-act="saveSet">Save settings</button>'+S;
+      $('pane').innerHTML=h;
+      sb.from('app_settings').select('*').eq('id',1).single().then(function(r){if(r.data){$('sl').value=r.data.speed_limit||'';$('rs').value=r.data.refresh_sec||30}});return;
+    }
+    else if(tab==='update')h='<h3>Update vehicle</h3><div class="fr"><input type="text" id="vn" placeholder="Vehicle number (GJ05 AB 1234)"><input type="text" id="dn" placeholder="Driver name"><select id="st"><option>Active</option><option>Inactive</option><option>Under maintenance</option></select></div><button class="go" data-act="saveVeh">Update vehicle</button>'+S;
+    else if(tab==='bulk'){rows=[];h='<h3>Bulk upload</h3><p class="note" style="margin-bottom:12px">CSV with header columns: vehicle_no, driver, status.</p><div class="fr"><input type="file" id="bf" accept=".csv,text/csv"></div><div id="bp" class="note"></div>'+S}
+    else if(tab==='users'){
+      h='<h3>Create sub user</h3><div class="fr"><input type="text" id="nu" placeholder="Username" autocomplete="off"><input type="password" id="np" placeholder="Password (min 6 characters)" autocomplete="new-password"></div><div class="rt">'+RT.map(function(r){return '<label><input type="checkbox" name="nr" value="'+r[0]+'"> '+r[1]+'</label>'}).join('')+'</div><button class="go" id="mk">Create sub user</button>'+S+'<div class="tw" id="ut"></div>';
+      $('pane').innerHTML=h;list();return;
+    }
+    $('pane').innerHTML=h;
+  }
+
+  function list(){
+    sb.from('profiles').select('id,username,rights').eq('role','sub').order('username').then(function(r){
+      var us=r.data||[];
+      $('ut').innerHTML=us.length?'<table><tr><th>Username</th>'+RT.map(function(x){return '<th>'+x[1]+'</th>'}).join('')+'<th></th></tr>'+us.map(function(s){
+        return '<tr data-id="'+s.id+'"><td>'+esc(s.username)+'</td>'+RT.map(function(x){return '<td><input type="checkbox" data-r="'+x[0]+'" aria-label="'+esc(s.username)+' '+x[1]+'"'+(s.rights.indexOf(x[0])>-1?' checked':'')+'></td>'}).join('')+'<td><button class="del" data-del="'+esc(s.username)+'">Delete</button></td></tr>'}).join('')+'</table>'
+        :'<p class="note">No sub users yet. Create one above and choose what they can see.</p>';
+    });
+  }
+
+  $('tabs').onclick=function(e){var b=e.target.closest('.tab');if(b){tab=b.dataset.t;show()}};
+  $('out').onclick=function(){sb.auth.signOut().then(function(){P=null;tab='';show()})};
+  var pn=$('pane'),now=function(){return new Date().toISOString()};
+  function done(r,ok){say(r.error?r.error.message:ok,!!r.error)}
+
+  pn.addEventListener('click',function(e){
+    var t=e.target,a=t.dataset.act;
+    if(a==='saveSet')sb.from('app_settings').update({speed_limit:parseInt($('sl').value)||null,refresh_sec:+$('rs').value,updated_at:now()}).eq('id',1).then(function(r){done(r,'Settings saved.')});
+    if(a==='saveVeh'){
+      var v=$('vn').value.trim().toUpperCase().replace(/\s+/g,' ');if(!v)return say('Enter the vehicle number.',1);
+      sb.from('vehicles').upsert({vehicle_no:v,driver:$('dn').value.trim(),status:$('st').value,updated_by:P.id,updated_at:now()}).then(function(r){done(r,'Vehicle updated.')});
+    }
+    if(a==='upBulk'){
+      t.disabled=true;var i=0,bad=null;
+      (function next(){
+        if(i>=rows.length||bad){t.disabled=false;return say(bad?bad:rows.length+' rows uploaded.',!!bad)}
+        sb.from('vehicles').upsert(rows.slice(i,i+500)).then(function(r){if(r.error)bad=r.error.message;i+=500;next()});
+      })();
+    }
+    if(t.dataset.del){
+      if(!t.dataset.arm){t.dataset.arm=1;t.textContent='Sure? Delete';return}
+      call({action:'delete',username:t.dataset.del}).then(function(err){err?say(err,1):list()});
+    }
+    if(t.id==='mk'){
+      var u=$('nu').value.trim(),p=$('np').value,r=Array.prototype.map.call(pn.querySelectorAll('input[name=nr]:checked'),function(c){return c.value});
+      if(!/^[A-Za-z0-9_.-]{3,30}$/.test(u))return say('Username: 3\u201330 letters, numbers, . _ -',1);
+      if(p.length<6)return say('Password needs at least 6 characters.',1);
+      call({action:'create',username:u,password:p,rights:r}).then(function(err){if(err)return say(err,1);$('nu').value='';$('np').value='';say('Sub user \u201c'+u+'\u201d created.');list()});
+    }
+  });
+  pn.addEventListener('change',function(e){
+    var t=e.target;
+    if(t.dataset.r){var tr=t.closest('tr'),r=Array.prototype.map.call(tr.querySelectorAll('[data-r]:checked'),function(c){return c.dataset.r});
+      sb.from('profiles').update({rights:r}).eq('id',tr.dataset.id).then(function(x){if(x.error)say(x.error.message,1)})}
+    if(t.id==='bf'&&t.files[0]){
+      var fr=new FileReader();fr.onload=function(){
+        var L=String(fr.result).split(/\r?\n/).filter(function(x){return x.trim()}),H=(L.shift()||'').split(',').map(function(x){return x.trim().toLowerCase()});
+        var iv=H.indexOf('vehicle_no'),id=H.indexOf('driver'),is=H.indexOf('status');
+        if(iv<0){rows=[];return $('bp').innerHTML='Column <b>vehicle_no</b> not found in the header.'}
+        rows=L.map(function(l){var c=l.split(',').map(function(x){return x.trim()});return{vehicle_no:(c[iv]||'').toUpperCase(),driver:id>-1?c[id]:null,status:is>-1&&c[is]?c[is]:'Active',updated_by:P.id,updated_at:now()}}).filter(function(r){return r.vehicle_no});
+        $('bp').innerHTML=esc(t.files[0].name)+' \u2014 '+rows.length+' rows found.<br><br><button class="go" data-act="upBulk">Upload rows</button>';
+      };fr.readAsText(t.files[0]);
+    }
+  });
+  if(sb&&SUPABASE_URL.indexOf('PASTE')!==0)sb.auth.getSession().then(function(r){if(r.data.session)prof().then(function(x){if(x){P=x;show()}})});
+})();
+</script>
+</body>
+</html>
