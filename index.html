@@ -2,417 +2,726 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Nirikshak – Login</title>
-<meta name="claude:search" content="Login page for Nirikshak, a vehicle tracking and monitoring system for mineral transport in Gujarat. The left side is a live 3D night scene of dump trucks driving a winding road with glowing gold route pins. The right side has a username, password, captcha form and a vehicle status button.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IoT Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --gold:#d9ae62; --gold-d:#8a6a2d; --gold-dd:#6f5222;
-  --panel:#ffffff; --page:#f3f4f7; --ink:#1b2230; --muted:#6b7385; --line:#dfe3ea; --field:#e9efff; --err:#c0392b;
-  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){--panel:#1a2030;--page:#12161f;--ink:#eef1f7;--muted:#9aa4b8;--line:#2d3550;--field:#222b44;--gold-d:#b98d44;}
-}
-:root[data-theme="dark"]{--panel:#1a2030;--page:#12161f;--ink:#eef1f7;--muted:#9aa4b8;--line:#2d3550;--field:#222b44;--gold-d:#b98d44;}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--page);color:var(--ink);min-height:100vh}
-.shell{display:grid;grid-template-columns:1.15fr 1fr;min-height:100vh}
+  :root{
+    --bg:#eef3fb; --bg2:#ffffff; --card:rgba(255,255,255,.86); --card-b:rgba(99,102,241,.16);
+    --input:#ffffff; --text:#1e2a4a; --muted:#5b6b8f; --sub:#8392b3;
+    --cyan:#0891b2; --violet:#6d5ef0; --green:#16a34a; --red:#e11d48; --amber:#d97706;
+    --r:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Plus Jakarta Sans',sans-serif;color:var(--text);min-height:100vh;padding:26px 32px 40px;
+    background:
+      radial-gradient(900px 520px at 5% -5%,rgba(167,139,250,.38),transparent 62%),
+      radial-gradient(800px 520px at 100% 0%,rgba(45,212,191,.30),transparent 62%),
+      radial-gradient(700px 500px at 60% 110%,rgba(251,191,36,.20),transparent 60%),
+      var(--bg);
+  }
+  .wrap{max-width:1400px;margin:0 auto}
+  code{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#4f46e5}
 
-/* left: live 3D */
-.hero{position:relative;overflow:hidden;background:#0e141d;color:#fff;min-height:100vh}
-#stage{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(14,20,29,.85) 0%,rgba(14,20,29,0) 38%,rgba(14,20,29,0) 72%,rgba(14,20,29,.9) 100%)}
-.copy{position:absolute;z-index:2;left:clamp(24px,5vw,64px);top:clamp(24px,5vh,56px);right:24px}
-.gov{display:flex;align-items:center;gap:12px;margin-bottom:clamp(28px,8vh,84px)}
-.seal{width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--gold-d);font-weight:800;font-size:13px}
-.gov small{font-size:13px;color:#b9c1d0;font-weight:500;line-height:1.3}
-.copy h1{font-size:clamp(28px,3.4vw,44px);line-height:1.12;font-weight:700;letter-spacing:-.02em;max-width:520px}
-.copy p{margin-top:16px;color:#c3cad8;font-size:15px;line-height:1.55;max-width:420px}
-.feats{position:absolute;z-index:2;left:0;right:0;bottom:clamp(20px,4vh,40px);display:flex;justify-content:center;gap:0;padding:0 24px}
-.feat{flex:1;max-width:160px;text-align:center;font-size:13px;font-weight:600;padding:0 10px;border-left:1px solid rgba(255,255,255,.14)}
-.feat:first-child{border-left:0}
-.feat i{display:grid;place-items:center;width:40px;height:40px;margin:0 auto 10px;border-radius:50%;font-style:normal;
-  background:rgba(217,174,98,.16);border:1px solid rgba(217,174,98,.45);color:var(--gold);font-size:17px}
+  /* header */
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:16px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:14px}
+  .logo{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;
+    background:linear-gradient(135deg,#7c6cf5,#14b8a6);box-shadow:0 8px 22px rgba(109,94,240,.35)}
+  .brand h1{font-size:24px;font-weight:800;letter-spacing:-.5px;background:linear-gradient(90deg,#4f46e5,#0d9488);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .brand p{font-size:12px;color:var(--muted);font-weight:500;margin-top:2px}
+  .pills{display:flex;gap:8px;flex-wrap:wrap}
+  .pill{padding:7px 14px;border-radius:999px;font-size:12px;font-weight:700;color:var(--muted);
+    background:var(--card);border:1px solid var(--card-b);backdrop-filter:blur(8px)}
+  .pill.c{color:var(--cyan)} .pill.g{color:var(--green)}
 
-/* right: form */
-.side{display:grid;place-items:center;padding:32px 24px;background:
-  radial-gradient(rgba(120,130,150,.18) 1px,transparent 1.2px) 0 0/22px 22px,var(--page)}
-.card{width:100%;max-width:412px;background:var(--panel);border-radius:6px;padding:26px 30px 30px;box-shadow:0 14px 44px rgba(20,30,50,.12)}
-.logo{display:flex;justify-content:center;align-items:center;gap:12px;margin-bottom:22px;font-weight:500;letter-spacing:.16em;font-size:22px}
-.logo span{width:1px;height:28px;background:var(--ink);opacity:.5}
-.logo b{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#c084fc,#f0abfc);display:grid;place-items:center;font-size:16px}
-h2{font-size:26px;font-weight:700;letter-spacing:-.01em}
-.sub{color:var(--muted);font-size:14px;margin:4px 0 18px}
-label{display:block;font-size:13px;font-weight:600;margin:12px 0 6px}
-.f{position:relative}
-.f svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--muted)}
-.f input[type=text],.f input[type=password]{width:100%;height:42px;border:1px solid var(--line);border-radius:10px;background:var(--field);
-  padding:0 40px 0 38px;font:inherit;font-size:14px;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s}
-.f input:focus-visible{border-color:var(--gold-d);box-shadow:0 0 0 3px rgba(185,141,68,.28)}
-.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--muted);width:32px;height:32px;cursor:pointer;border-radius:8px}
-.icon-btn{height:42px;border:1px solid var(--line);background:var(--panel);border-radius:10px;cursor:pointer;color:var(--ink);font-size:16px}
-.row{display:flex;justify-content:space-between;align-items:center;margin:12px 0 14px;font-size:14px}
-.row label{display:flex;align-items:center;gap:8px;margin:0;font-weight:500;cursor:pointer}
-.row a{color:var(--gold-dd);font-weight:600;text-decoration:none}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .row a{color:var(--gold)}}
-.row a:hover{text-decoration:underline}
-.go{width:100%;height:44px;border:0;border-radius:10px;cursor:pointer;font:inherit;font-weight:700;font-size:15px;color:#fff;
-  background:linear-gradient(180deg,#9a763a,#7a5a27);box-shadow:0 6px 16px rgba(122,90,39,.35);transition:transform .15s,filter .15s}
-.go:hover{transform:translateY(-1px);filter:brightness(1.08)}
-.go:focus-visible,.alt:focus-visible,.icon-btn:focus-visible,.eye:focus-visible{outline:3px solid rgba(185,141,68,.6);outline-offset:2px}
-.or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px;margin:14px 0}
-.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
-.alt{width:100%;height:42px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;font:inherit;font-weight:600;font-size:14px;cursor:pointer}
-.alt:hover{background:var(--field)}
-.msg{min-height:18px;font-size:13px;margin-top:10px;color:var(--err);font-weight:600}
-.msg.ok{color:#2e7d32}
+  /* layout */
+  .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start}
+  .col{display:flex;flex-direction:column;gap:22px}
+  .card{background:var(--card);border:1px solid var(--card-b);border-radius:var(--r);padding:24px 26px;backdrop-filter:blur(14px);
+    box-shadow:0 18px 44px rgba(79,70,229,.12), inset 0 1px 0 rgba(255,255,255,.9)}
+  .card-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--card-b)}
+  .card-t{font-size:13px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
+  .card-s{font-size:11.5px;color:var(--sub);font-weight:600}
 
-@media (max-width:860px){
-  .shell{grid-template-columns:1fr}
-  .hero{min-height:420px;height:52vh}
-  .feats{display:none}
-  .copy p{display:none}
-}
-.app{display:none;min-height:100vh;background:var(--page)}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px clamp(16px,4vw,40px);background:#0e141d;color:#fff}
-.bar b{letter-spacing:.14em;font-weight:600}
-.bar span{color:#b9c1d0;font-size:14px;margin-right:12px}
-.bar button{border:1px solid rgba(255,255,255,.3);background:none;color:#fff;border-radius:8px;padding:7px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:16px clamp(16px,4vw,40px) 0}
-.tab{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:9px 16px;font:inherit;font-weight:600;font-size:14px;cursor:pointer}
-.tab[aria-selected=true]{background:var(--gold-d);border-color:var(--gold-d);color:#fff}
-.pane{margin:16px clamp(16px,4vw,40px) 40px;background:var(--panel);border-radius:10px;padding:24px;max-width:880px;box-shadow:0 10px 30px rgba(20,30,50,.1)}
-.pane h3{font-size:18px;margin-bottom:14px}
-.fr{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.pane input[type=text],.pane input[type=password],.pane select{flex:1;min-width:160px;height:42px;border:1px solid var(--line);border-radius:10px;background:var(--field);padding:0 12px;font:inherit;color:var(--ink)}
-.pane input:focus-visible,.pane select:focus-visible,.tab:focus-visible,.bar button:focus-visible{outline:3px solid rgba(185,141,68,.6);outline-offset:2px}
-.rt{display:flex;gap:18px;flex-wrap:wrap;margin:6px 0 16px;font-size:14px}
-.rt label{display:flex;gap:7px;align-items:center;margin:0;font-weight:500}
-.pane .go{width:auto;padding:0 22px}
-.tw{overflow-x:auto;margin-top:22px}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
-.del{border:1px solid var(--line);background:var(--panel);color:var(--err);border-radius:8px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
-.note{color:var(--muted);font-size:14px;line-height:1.5}
-.say{min-height:20px;margin:10px 0 0;font-size:13px;font-weight:600;color:#2e7d32}
-.say.bad{color:var(--err)}
+  /* form */
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+  .row.three{grid-template-columns:1fr 1fr 1fr}
+  .f{min-width:0}
+  label{display:block;font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:.7px;text-transform:uppercase;margin-bottom:6px}
+  input[type=text],input[type=number],input[type=datetime-local],select,textarea{
+    width:100%;background:var(--input);border:1px solid var(--card-b);border-radius:11px;padding:11px 13px;color:var(--text);
+    font-family:inherit;font-size:13.5px;font-weight:600;outline:none;transition:.2s}
+  select option{background:#fff;color:#1e2a4a}
+  input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(8,145,178,.16)}
+  input[readonly]{color:var(--cyan)}
+  .inwrap{position:relative}
+  .mini{position:absolute;right:7px;top:50%;transform:translateY(-50%);background:rgba(79,70,229,.08);border:1px solid var(--card-b);
+    color:var(--muted);font-size:11px;font-weight:700;padding:5px 9px;border-radius:8px;cursor:pointer;font-family:inherit}
+  .mini:hover{color:#fff;background:var(--violet)}
+  .hint{font-size:11.5px;font-weight:600;margin-top:6px;min-height:16px;color:var(--sub)}
+  .hint.ok{color:var(--green)} .hint.warn{color:var(--amber)}
+  .opts{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:rgba(255,255,255,.6);
+    border:1px solid var(--card-b);border-radius:13px;padding:12px 16px;margin-bottom:14px;font-size:12.5px;font-weight:700;color:var(--muted)}
+  .opts .o{display:flex;align-items:center;gap:9px}
+  .opts select,.opts input[type=datetime-local]{width:auto;padding:7px 10px;font-size:12.5px}
+  .chk{cursor:pointer;display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;margin:0;font-size:12.5px;color:var(--muted)}
+  .chk input{width:auto;accent-color:var(--cyan)}
+
+  .btns{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-top:6px}
+  .btn{border:0;border-radius:14px;padding:16px;font-size:15px;font-weight:800;letter-spacing:.8px;cursor:pointer;color:#fff;font-family:inherit;transition:.2s}
+  .btn-send{background:linear-gradient(135deg,#059669,#22c55e);box-shadow:0 10px 24px rgba(34,197,94,.35)}
+  .btn-stop{background:linear-gradient(135deg,#e11d48,#fb7185);box-shadow:0 10px 24px rgba(244,63,94,.3)}
+  .btn:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.1)}
+  .btn:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
+  .btn-ghost{color:var(--text);background:rgba(79,70,229,.08);border:1px solid var(--card-b);padding:10px 16px;font-size:12.5px;letter-spacing:0;border-radius:11px;box-shadow:none}
+  .btn-ghost:hover:not(:disabled){background:rgba(79,70,229,.16)}
+  .btn-violet{background:linear-gradient(135deg,var(--violet),#6366f1);padding:10px 18px;font-size:13px;letter-spacing:0;border-radius:11px}
+
+  /* 3D core */
+  .core{display:grid;grid-template-columns:230px 1fr;gap:20px;align-items:center}
+  .scene{width:200px;height:200px;perspective:800px;display:grid;place-items:center;margin:auto}
+  .rig{position:relative;width:110px;height:110px;transform-style:preserve-3d;transform:rotateX(-22deg) rotateY(30deg)}
+  .cube,.inner{position:absolute;inset:0;transform-style:preserve-3d;animation:spin 16s linear infinite}
+  .inner{inset:32px;animation-direction:reverse;animation-duration:10s}
+  .live .cube{animation-duration:3.4s} .live .inner{animation-duration:2.2s}
+  @keyframes spin{from{transform:rotateX(0) rotateY(0)}to{transform:rotateX(360deg) rotateY(360deg)}}
+  .face{position:absolute;inset:0;display:grid;place-items:center;font-size:30px;
+    background:linear-gradient(135deg,rgba(124,108,245,.35),rgba(45,212,191,.30));
+    border:1.5px solid rgba(79,70,229,.55);box-shadow:inset 0 0 22px rgba(79,70,229,.20),0 6px 18px rgba(79,70,229,.25);backdrop-filter:blur(2px);transition:.4s}
+  .live .face{border-color:rgba(34,197,94,.8);box-shadow:inset 0 0 26px rgba(34,197,94,.35),0 0 24px rgba(34,197,94,.35)}
+  .f1{transform:translateZ(55px)} .f2{transform:rotateY(180deg) translateZ(55px)}
+  .f3{transform:rotateY(90deg) translateZ(55px)} .f4{transform:rotateY(-90deg) translateZ(55px)}
+  .f5{transform:rotateX(90deg) translateZ(55px)} .f6{transform:rotateX(-90deg) translateZ(55px)}
+  .inner .face{font-size:0;background:radial-gradient(circle,#fff,#f59e0b);border:0;box-shadow:0 0 30px #fbbf24;opacity:.95}
+  .live .inner .face{background:radial-gradient(circle,#fff,var(--green));box-shadow:0 0 34px var(--green)}
+  .i1{transform:translateZ(23px)} .i2{transform:rotateY(180deg) translateZ(23px)}
+  .i3{transform:rotateY(90deg) translateZ(23px)} .i4{transform:rotateY(-90deg) translateZ(23px)}
+  .i5{transform:rotateX(90deg) translateZ(23px)} .i6{transform:rotateX(-90deg) translateZ(23px)}
+  .ring{position:absolute;left:50%;top:50%;width:190px;height:190px;margin:-95px 0 0 -95px;border-radius:50%;
+    border:1.5px dashed rgba(79,70,229,.55);transform:rotateX(74deg);animation:ringspin 9s linear infinite}
+  .live .ring{animation-duration:2.6s;border-color:rgba(34,197,94,.75)}
+  @keyframes ringspin{from{transform:rotateX(74deg) rotateZ(0)}to{transform:rotateX(74deg) rotateZ(360deg)}}
+  .shadow{width:120px;height:14px;border-radius:50%;background:radial-gradient(ellipse,rgba(79,70,229,.30),transparent 70%);margin:-6px auto 0;filter:blur(3px)}
+  .live+.shadow{background:radial-gradient(ellipse,rgba(34,197,94,.45),transparent 70%)}
+
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .stat{background:rgba(255,255,255,.75);border:1px solid var(--card-b);border-radius:14px;padding:14px 16px}
+  .stat.wide{grid-column:1/-1}
+  .stat-l{font-size:10px;font-weight:800;color:var(--sub);letter-spacing:.7px;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .stat-v{font-family:'JetBrains Mono',monospace;font-size:34px;font-weight:700;color:#4f46e5;line-height:1}
+  .rs{background:none;border:0;color:var(--sub);font-size:10.5px;font-weight:700;cursor:pointer;font-family:inherit}
+  .rs:hover{color:var(--red)}
+  .st{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800}
+  .dot{width:12px;height:12px;border-radius:50%;background:#64748b;box-shadow:0 0 10px rgba(100,116,139,.6)}
+  .st.sending .dot{background:var(--cyan);box-shadow:0 0 14px var(--cyan);animation:pl .8s infinite alternate}
+  .st.success .dot{background:var(--green);box-shadow:0 0 14px var(--green)}
+  .st.stopped .dot{background:var(--red);box-shadow:0 0 14px var(--red)}
+  .st.error .dot{background:#dc2626;box-shadow:0 0 14px #dc2626}
+  @keyframes pl{from{transform:scale(.8);opacity:.6}to{transform:scale(1.3);opacity:1}}
+
+  /* log */
+  .feed{background:#f8faff;border:1px solid var(--card-b);border-radius:13px;padding:14px;height:250px;overflow-y:auto;
+    font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.6;color:#334155}
+  .le{margin-bottom:7px;word-break:break-all}
+  .tag{display:inline-block;font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:6px;margin-right:6px}
+  .tag.ok{background:rgba(22,163,74,.14);color:#15803d} .tag.err{background:rgba(225,29,72,.12);color:#be123c} .tag.info{background:rgba(8,145,178,.13);color:#0e7490}
+  .tm{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--sub)}
+
+  /* portal */
+  .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .pbox{background:rgba(255,255,255,.75);border:1px solid var(--card-b);border-radius:13px;padding:12px 14px}
+  .pbox .stat-v{font-size:15px;color:var(--text);margin-top:4px}
+  .badge{padding:3px 10px;border-radius:999px;font-size:10px;font-weight:800;background:rgba(22,163,74,.14);color:#15803d}
+  .badge.warn{background:rgba(217,119,6,.15);color:#b45309}
+
+  /* fleet */
+  .fleet{margin-top:22px}
+  .fgrid{display:grid;grid-template-columns:380px 1fr;gap:22px}
+  textarea{height:120px;resize:vertical;font-family:'JetBrains Mono',monospace;font-size:12px}
+  .vmap{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+  .vtag{font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:9px;background:rgba(109,94,240,.10);color:#5b21b6;border:1px solid rgba(109,94,240,.28)}
+  .tbl-wrap{max-height:310px;overflow:auto;border:1px solid var(--card-b);border-radius:13px}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th{position:sticky;top:0;background:#eef2ff;text-align:left;font-size:10px;letter-spacing:.7px;text-transform:uppercase;color:var(--muted);padding:10px 12px}
+  td{padding:9px 12px;border-top:1px solid rgba(99,102,241,.10);font-weight:600}
+  td.m{font-family:'JetBrains Mono',monospace;font-size:12px}
+  tbody tr{cursor:pointer} tbody tr:hover{background:rgba(109,94,240,.07)}
+  .co{font-weight:800;font-size:10.5px;padding:3px 9px;border-radius:7px}
+  .co.t{background:rgba(8,145,178,.13);color:#0e7490} .co.g{background:rgba(217,119,6,.14);color:#b45309} .co.n{background:rgba(99,102,241,.08);color:var(--muted)}
+  .tools{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+  .tools input{flex:1}
+  .foot{text-align:center;margin-top:22px;font-size:11.5px;color:var(--sub);font-weight:600}
+
+  .settings{margin-top:22px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .tab{background:rgba(255,255,255,.7);border:1px solid var(--card-b);color:var(--muted);padding:8px 16px;border-radius:10px;
+    font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;transition:.2s}
+  .tab:hover{color:var(--text)} .tab.active{background:linear-gradient(135deg,var(--violet),#6366f1);color:#fff;border-color:transparent}
+  .grid{grid-template-columns:1fr 1fr}
+  .core{grid-template-columns:200px 1fr}
+  .fleet{margin-top:0}
+  @media(max-width:1100px){.grid,.fgrid,.core{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<main class="shell">
-  <section class="hero" aria-label="Live 3D view of vehicle tracking">
-    <canvas id="stage" aria-hidden="true"></canvas>
-    <div class="copy">
-      <h1>Vehicle Tracking &amp; Monitoring System</h1>
-      <p>One place to follow mineral transport vehicles across Gujarat, from live location to completed trips.</p>
-    </div>
-    <div class="feats">
-      <div class="feat"><i>◉</i>Real-time Location</div>
-      <div class="feat"><i>⇄</i>Route Tracking</div>
-      <div class="feat"><i>↺</i>Trip History</div>
-      <div class="feat"><i>⛨</i>Safe &amp; Efficient Transport</div>
-    </div>
-  </section>
+<div class="wrap">
 
-  <section class="side">
+  <div class="top">
+    <div class="brand">
+      <div class="logo">📡</div>
+      <h1>IoT Solutions</h1>
+    </div>
+    <div class="pills"><span class="pill" id="liveClock">IST --:--:--</span></div>
+  </div>
+
+  <div class="grid">
+
+    <!-- LEFT : only the essentials -->
     <div class="card">
-      <div class="logo">NIRIKSHAK <span></span><b>🚚</b></div>
-      <h2>Welcome back</h2>
-      <p class="sub">Login to your Nirikshak account</p>
-      <form id="lf" novalidate>
-        <label for="u">Username</label>
-        <div class="f">
-          <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.5"/><path d="M3.5 21a8.5 8.5 0 0 1 17 0z"/></svg>
-          <input id="u" type="text" autocomplete="username" placeholder="Enter username">
-        </div>
-        <label for="p">Password</label>
-        <div class="f">
-          <svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-          <input id="p" type="password" autocomplete="current-password" placeholder="Enter password">
-          <button class="eye" type="button" id="eye" aria-label="Show password">👁</button>
+      <div class="card-h"><span class="card-t">Dispatch</span><span class="card-s">Direct TCP socket</span></div>
+      <form id="vtmsForm" onsubmit="event.preventDefault();">
+        <div class="row">
+          <div class="f">
+            <label for="vehicleNo">Vehicle Number</label>
+            <input type="text" id="vehicleNo" list="vehicleList" autocomplete="off" value="GJ01AB1234" placeholder="type vehicle no → IMEI auto" style="text-transform:uppercase">
+            <datalist id="vehicleList"></datalist>
+            <div class="hint" id="lookupHint">Vehicle number type karo — IMEI aur company auto aa jayegi.</div>
+          </div>
+          <div class="f">
+            <label for="imei">IMEI Number</label>
+            <input type="text" id="imei" value="867543051234567" placeholder="15-digit IMEI" maxlength="15">
+          </div>
         </div>
         <div class="row">
-          <label><input type="checkbox" id="rm"> Remember me</label>
-          <a href="#forgot">Forgot password?</a>
+          <div class="f"><label for="latitude">Latitude</label><input type="text" id="latitude" value="23.022505"></div>
+          <div class="f"><label for="longitude">Longitude</label><input type="text" id="longitude" value="72.571362"></div>
         </div>
-        <button class="go" type="submit">Login →</button>
-        <div class="msg" id="msg" role="alert"></div>
+        <div class="btns" style="margin-top:22px">
+          <button type="button" class="btn btn-send" id="btnSend" onclick="startSending()">▶ START</button>
+          <button type="button" class="btn btn-stop" id="btnStop" onclick="stopSending()" disabled>⏹ STOP</button>
+        </div>
       </form>
-      <div class="or">OR</div>
-      <button class="alt" type="button">🚚 Check your vehicle’s status</button>
     </div>
-  </section>
-</main>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
-/* ---------- login form ---------- */
-(function(){
-  var p=document.getElementById('p'),msg=document.getElementById('msg');
-  document.getElementById('eye').onclick=function(){var h=p.type==='password';p.type=h?'text':'password';this.setAttribute('aria-label',h?'Hide password':'Show password');};
-  document.getElementById('lf').addEventListener('submit',function(e){
-    e.preventDefault();msg.className='msg';
-    if(!document.getElementById('u').value.trim()||!p.value){msg.textContent='Enter your username and password.';return;}
-    window.nkLogin(document.getElementById('u').value.trim(),p.value).then(function(ok){
-      msg.textContent=ok?'':(window.nkErr||'Wrong username or password.');
-    });
-  });
-})();
+    <!-- RIGHT : status + 3D core -->
+    <div class="card">
+      <div class="card-h"><span class="card-t">Status</span><span class="card-s" id="coreLabel">Standby</span></div>
+      <div class="core">
+        <div>
+          <div class="scene" id="scene">
+            <div class="rig">
+              <div class="ring"></div>
+              <div class="cube">
+                <div class="face f1">📡</div><div class="face f2">🛰️</div><div class="face f3">📍</div>
+                <div class="face f4">📶</div><div class="face f5">🚚</div><div class="face f6">⚡</div>
+              </div>
+              <div class="inner">
+                <div class="face i1"></div><div class="face i2"></div><div class="face i3"></div>
+                <div class="face i4"></div><div class="face i5"></div><div class="face i6"></div>
+              </div>
+            </div>
+          </div>
+          <div class="shadow"></div>
+        </div>
+        <div class="stats">
+          <div class="stat wide">
+            <div class="stat-l"><span>Status</span><span id="latencyTag" class="tm">-- ms</span></div>
+            <div class="st idle" id="statusDisplay"><span class="dot"></span><span id="statusText">IDLE</span></div>
+            <div class="hint" id="lastMsg" style="margin-top:8px">Ready.</div>
+          </div>
+          <div class="stat wide">
+            <div class="stat-l"><span>Packets sent</span><button class="rs" onclick="resetCounter()">Reset</button></div>
+            <div class="stat-v" id="packetsCount">0</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
-/* ---------- live 3D scene ---------- */
-(function(){
-  if(!window.THREE)return;
-  var cvs=document.getElementById('stage'),hero=cvs.parentElement;
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var R=new THREE.WebGLRenderer({canvas:cvs,antialias:true,alpha:false});
-  R.setPixelRatio(Math.min(devicePixelRatio,2));R.setClearColor(0x0e141d);
-  var S=new THREE.Scene();S.fog=new THREE.Fog(0x0e141d,16,46);
-  var cam=new THREE.PerspectiveCamera(42,1,.1,100);
-  var GOLD=0xd9ae62;
-  S.add(new THREE.AmbientLight(0x6f7f99,.9));
-  var sun=new THREE.DirectionalLight(0xbfd0ff,.8);sun.position.set(-6,10,6);S.add(sun);
-  var warm=new THREE.PointLight(GOLD,1.4,22);warm.position.set(0,4,2);S.add(warm);
+  <!-- SETTINGS ROW -->
+  <div class="card settings">
+    <div class="card-h" style="margin-bottom:0;padding-bottom:0;border:0;cursor:pointer" onclick="toggleSettings()">
+      <span class="card-t">⚙ Settings</span>
+      <span class="card-s" id="setArrow">Show ▾</span>
+    </div>
+    <div id="settingsBody" style="display:none;margin-top:18px">
+      <div class="tabs" id="tabs">
+        <button type="button" class="tab active" data-tab="pk">Packet</button>
+        <button type="button" class="tab" data-tab="nw">Network</button>
+        <button type="button" class="tab" data-tab="tm">Time</button>
+        <button type="button" class="tab" data-tab="fl">Fleet Database</button>
+        <button type="button" class="tab" data-tab="pt">VTMS Portal</button>
+        <button type="button" class="tab" data-tab="lg">Log</button>
+      </div>
 
-  /* ground + contour rings */
-  var g=new THREE.Mesh(new THREE.PlaneGeometry(90,90),new THREE.MeshStandardMaterial({color:0x151d29,roughness:1}));
-  g.rotation.x=-Math.PI/2;S.add(g);
-  var rings=[];
-  for(var i=1;i<=9;i++){
-    var m=new THREE.Mesh(new THREE.RingGeometry(i*2.1,i*2.1+.025,96),new THREE.MeshBasicMaterial({color:GOLD,transparent:true,opacity:.16,side:2}));
-    m.rotation.x=-Math.PI/2;m.position.set(7,.02,-6);S.add(m);rings.push(m);
-  }
+      <!-- Packet -->
+      <div class="pane" id="pane-pk">
+        <div class="row three">
+          <div class="f">
+            <label for="companySel">Company (Device Model)</label>
+            <select id="companySel" onchange="handleCompanyChange()">
+              <option value="tnavic">TNAVIC</option><option value="gagan">GAGAN</option><option value="">Custom</option>
+            </select>
+          </div>
+          <div class="f"><label for="vendor">Vendor ID (auto)</label><input type="text" id="vendor" value="TNOWTN"></div>
+          <div class="f"><label for="swVersion">Software Version</label><input type="text" id="swVersion" value="2.0.7"></div>
+        </div>
+        <div class="row three">
+          <div class="f"><label for="speed">Speed (km/h)</label><input type="number" id="speed" value="0" step="0.1" min="0"></div>
+          <div class="f"><label for="heading">Heading (deg)</label><input type="number" id="heading" value="0" step="0.1" min="0" max="360"></div>
+          <div class="f"><label for="ignition">Ignition</label>
+            <select id="ignition"><option value="1" selected>ON (1)</option><option value="0">OFF (0)</option></select></div>
+        </div>
+        <div class="row three" style="margin-bottom:0">
+          <div class="f"><label for="hmacKey">HMAC Secret Key</label><input type="text" id="hmacKey" value="c6ec2713e99f8855"></div>
+          <div class="f"><label>&nbsp;</label><button type="button" class="btn btn-ghost" style="width:100%" onclick="generateRandomImei()">🎲 Random IMEI</button></div>
+        </div>
+      </div>
 
-  /* hills */
-  var hm=new THREE.MeshStandardMaterial({color:0x1d2736,flatShading:true,roughness:1});
-  [[-13,-9,5,6],[-6,-14,4,7],[10,-12,5,8],[16,-4,4,5],[-17,-3,4,5]].forEach(function(h){
-    var c=new THREE.Mesh(new THREE.ConeGeometry(h[2],h[3],5),hm);c.position.set(h[0],h[3]/2-.2,h[1]);c.rotation.y=Math.random()*3;S.add(c);
-  });
+      <!-- Network -->
+      <div class="pane" id="pane-nw" style="display:none">
+        <div class="row three">
+          <div class="f"><label for="targetIp">Target IP</label><input type="text" id="targetIp" value="103.234.162.150"></div>
+          <div class="f"><label for="targetPort">Port</label><input type="number" id="targetPort" value="5001"></div>
+          <div class="f"><label for="sendMode">Mode</label>
+            <select id="sendMode" onchange="handleModeChange()"><option value="repeat" selected>Continuous</option><option value="single">Single packet</option></select></div>
+        </div>
+        <div class="row three" style="margin-bottom:0">
+          <div class="f" id="intervalContainer"><label for="sendInterval">Interval</label>
+            <select id="sendInterval"><option value="2000">Every 2 sec</option><option value="3000" selected>Every 3 sec</option><option value="5000">Every 5 sec</option><option value="10000">Every 10 sec</option></select></div>
+          <div class="f"><label>&nbsp;</label><label class="chk" style="padding:11px 0"><input type="checkbox" id="sendLgn"> Send LGN login first</label></div>
+        </div>
+      </div>
 
-  /* road */
-  var curve=new THREE.CatmullRomCurve3([[-15,0,3],[-9,0,5],[-3,0,2],[2,0,4.5],[7,0,1],[10,0,-4],[6,0,-8],[-2,0,-9]].map(function(a){return new THREE.Vector3(a[0],a[1],a[2]);}));
-  var N=220,pos=[],idx=[],W=1.5;
-  for(i=0;i<=N;i++){
-    var t=i/N,p=curve.getPoint(t),tg=curve.getTangent(t),nx=-tg.z,nz=tg.x;
-    pos.push(p.x+nx*W,.03,p.z+nz*W,p.x-nx*W,.03,p.z-nz*W);
-    if(i<N){var a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2);}
-  }
-  var rg=new THREE.BufferGeometry();rg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));rg.setIndex(idx);rg.computeVertexNormals();
-  S.add(new THREE.Mesh(rg,new THREE.MeshStandardMaterial({color:0x0b0f16,roughness:.9,side:2})));
-  var dots=[];for(i=0;i<=120;i++){var q=curve.getPoint(i/120);dots.push(q.x,.08,q.z);}
-  var dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.Float32BufferAttribute(dots,3));
-  S.add(new THREE.Points(dg,new THREE.PointsMaterial({color:0xcfd6e4,size:.07,transparent:true,opacity:.55})));
-  /* glowing route above the road */
-  var rt=curve.getPoints(160).map(function(v){return new THREE.Vector3(v.x,1.9,v.z);});
-  var rd=[];rt.forEach(function(v,k){if(k%2===0)rd.push(v.x,v.y,v.z);});
-  var rgm=new THREE.BufferGeometry();rgm.setAttribute('position',new THREE.Float32BufferAttribute(rd,3));
-  S.add(new THREE.Points(rgm,new THREE.PointsMaterial({color:GOLD,size:.12,transparent:true,opacity:.9})));
+      <!-- Time -->
+      <div class="pane" id="pane-tm" style="display:none">
+        <div class="row three" style="margin-bottom:0">
+          <div class="f"><label for="timeMode">Packet time</label>
+            <select id="timeMode" onchange="handleTimeModeChange()">
+              <option value="gmt" selected>Auto GMT (VTMS adds +5:30)</option>
+              <option value="ist">Forced IST</option>
+              <option value="custom">Custom / fast-forward</option>
+            </select></div>
+          <div class="f" id="customTimeContainer" style="display:none"><label for="customDateTime">Custom date-time</label>
+            <input type="datetime-local" id="customDateTime"></div>
+        </div>
+      </div>
 
-  /* trucks + pins */
-  function truck(){
-    var gp=new THREE.Group();
-    var steel=new THREE.MeshStandardMaterial({color:0x3b4a60,roughness:.5,metalness:.3});
-    var bed=new THREE.MeshStandardMaterial({color:0xd9ae62,roughness:.55,metalness:.15});
-    var cab=new THREE.Mesh(new THREE.BoxGeometry(.7,.62,.95),steel);cab.position.set(1.0,.55,0);gp.add(cab);
-    var win=new THREE.Mesh(new THREE.BoxGeometry(.05,.28,.7),new THREE.MeshStandardMaterial({color:0x9fc3ff,emissive:0x2a4a80}));win.position.set(1.37,.7,0);gp.add(win);
-    var b=new THREE.Mesh(new THREE.BoxGeometry(1.8,.7,1.05),bed);b.position.set(-.1,.62,0);gp.add(b);
-    var load=new THREE.Mesh(new THREE.BoxGeometry(1.6,.18,.9),new THREE.MeshStandardMaterial({color:0x0a0a0c,roughness:1}));load.position.set(-.1,1.03,0);gp.add(load);
-    var wg=new THREE.CylinderGeometry(.26,.26,.2,14),wm=new THREE.MeshStandardMaterial({color:0x090a0d});
-    [[-.7,.5],[.1,.5],[1.1,.5],[-.7,-.5],[.1,-.5],[1.1,-.5]].forEach(function(w){var m=new THREE.Mesh(wg,wm);m.rotation.x=Math.PI/2;m.position.set(w[0],.26,w[1]);gp.add(m);});
-    var hl=new THREE.Mesh(new THREE.SphereGeometry(.07,8,8),new THREE.MeshBasicMaterial({color:0xfff3c4}));hl.position.set(1.37,.42,.3);gp.add(hl);
-    var hl2=hl.clone();hl2.position.z=-.3;gp.add(hl2);
-    gp.scale.setScalar(.85);return gp;
-  }
-  function pin(){
-    var gp=new THREE.Group(),mat=new THREE.MeshStandardMaterial({color:GOLD,emissive:0x8a6a2d,emissiveIntensity:.9});
-    var cone=new THREE.Mesh(new THREE.ConeGeometry(.2,.5,16),mat);cone.rotation.x=Math.PI;cone.position.y=.25;gp.add(cone);
-    var sph=new THREE.Mesh(new THREE.SphereGeometry(.22,16,16),mat);sph.position.y=.62;gp.add(sph);
-    var dot=new THREE.Mesh(new THREE.SphereGeometry(.08,8,8),new THREE.MeshBasicMaterial({color:0x0e141d}));dot.position.set(0,.62,.16);gp.add(dot);
-    return gp;
-  }
-  var fleet=[0.12,0.45,0.78].map(function(off,k){
-    var t=truck(),pn=pin(),pulse=new THREE.Mesh(new THREE.RingGeometry(.5,.56,40),new THREE.MeshBasicMaterial({color:GOLD,transparent:true,opacity:.6,side:2}));
-    pulse.rotation.x=-Math.PI/2;S.add(t);S.add(pn);S.add(pulse);return{t:t,pn:pn,pulse:pulse,off:off,sp:.011+k*.0018};
-  });
+      <!-- Fleet DB -->
+      <div class="pane" id="pane-fl" style="display:none">
+        <div class="fgrid">
+          <div>
+            <label>Upload file (CSV / TXT)</label>
+            <input type="file" id="fleetFile" accept=".csv,.txt,.tsv" style="padding:9px">
+            <label style="margin-top:14px">…ya Excel se copy-paste karo</label>
+            <textarea id="fleetPaste" placeholder="IMEI    Vehicle No    Device Model&#10;867543051234567    GJ01AB1234    tnavic&#10;867543051234999    GJ05XY4321    GAGAN"></textarea>
+            <div class="vmap"><span class="vtag">tnavic → TNOWTN</span><span class="vtag">GAGAN → ROADRPA</span></div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button type="button" class="btn btn-violet" onclick="importFleet()">⬆ Import</button>
+              <button type="button" class="btn btn-ghost" onclick="downloadSample()">Sample CSV</button>
+              <button type="button" class="btn btn-ghost" onclick="clearFleet()">Clear all</button>
+            </div>
+            <div class="hint" id="importHint">Columns: IMEI, Vehicle No, Device Model (tnavic / GAGAN). IMEI column text format me rakho.</div>
+          </div>
+          <div>
+            <div class="tools"><input type="text" id="fleetSearch" placeholder="Search vehicle / IMEI…" oninput="renderFleet()"><span class="card-s" id="fleetCount">0 vehicles</span></div>
+            <div class="tbl-wrap">
+              <table><thead><tr><th>Vehicle No</th><th>IMEI</th><th>Device Model</th><th>Vendor ID</th></tr></thead>
+              <tbody id="fleetBody"></tbody></table>
+            </div>
+          </div>
+        </div>
+      </div>
 
-  /* drifting dust */
-  var dp=[];for(i=0;i<140;i++)dp.push((Math.random()-.5)*34,Math.random()*7+.3,(Math.random()-.5)*26);
-  var dgm=new THREE.BufferGeometry();dgm.setAttribute('position',new THREE.Float32BufferAttribute(dp,3));
-  var dust=new THREE.Points(dgm,new THREE.PointsMaterial({color:GOLD,size:.05,transparent:true,opacity:.45}));S.add(dust);
+      <!-- Portal -->
+      <div class="pane" id="pane-pt" style="display:none">
+        <div style="display:flex;justify-content:flex-end;margin-bottom:12px">
+          <button type="button" class="btn btn-ghost" id="btnCheckVtms" onclick="checkVTMSLive()">🔄 Check portal time</button></div>
+        <div class="pgrid">
+          <div class="pbox"><div class="stat-l">servertime</div><div class="stat-v" id="vtmsServerTime">--:--:--</div></div>
+          <div class="pbox"><div class="stat-l">received_Date</div><div class="stat-v" id="vtmsReceivedDate" style="color:var(--cyan)">--:--:--</div></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:var(--muted);font-weight:600">
+          <span id="vtmsStatusMsg">"Check portal time" dabao ya packet bhejo.</span>
+          <span id="vtmsBadge" class="badge" style="display:none">STANDBY</span>
+        </div>
+      </div>
 
-  var mx=0,my=0,tx=0,ty=0;
-  hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5;});
-  function size(){var w=hero.clientWidth,h=hero.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
-  new ResizeObserver(size).observe(hero);size();
+      <!-- Log -->
+      <div class="pane" id="pane-lg" style="display:none">
+        <div style="display:flex;justify-content:flex-end;margin-bottom:8px"><span class="tm" id="lastActiveTime">--:--:--</span></div>
+        <div class="feed" id="terminalFeed">
+          <div class="le"><span class="tag info">STANDBY</span> Ready. Vehicle number likho, lat/long daalo aur START dabao.</div>
+        </div>
+      </div>
+    </div>
+  </div>
 
-  var tp=new THREE.Vector3(),tn=new THREE.Vector3(),clock=new THREE.Clock();
-  function frame(){
-    var dt=reduce?0:clock.getDelta(),el=clock.elapsedTime;
-    mx+=(tx-mx)*.04;my+=(ty-my)*.04;
-    cam.position.set(mx*5-1,8.2+my*2,15.5);cam.lookAt(0,2.6,0);
-    fleet.forEach(function(f){
-      f.off=(f.off+f.sp*dt*3)%1;
-      curve.getPoint(f.off,tp);curve.getPoint((f.off+.01)%1,tn);
-      f.t.position.copy(tp);f.t.lookAt(tn.x,tn.y,tn.z);f.t.rotateY(-Math.PI/2);
-      f.pn.position.set(tp.x,1.5+Math.sin(el*2+f.off*9)*.12,tp.z);f.pn.rotation.y=el;
-      f.pulse.position.set(tp.x,.05,tp.z);var s=1+((el*.8+f.off*5)%1)*1.6;f.pulse.scale.set(s,s,s);f.pulse.material.opacity=.6*(1-((el*.8+f.off*5)%1));
-    });
-    rings.forEach(function(r,k){r.material.opacity=.07+.12*Math.max(0,Math.sin(el*.9-k*.55));});
-    dust.rotation.y=el*.01;
-    if(hero.clientWidth)R.render(S,cam);
-    if(!reduce)requestAnimationFrame(frame);
-  }
-  if(reduce){clock.getDelta();frame();}else requestAnimationFrame(frame);
-})();
-</script>
-<div class="app" id="app">
-  <div class="bar"><b>NIRIKSHAK</b><div><span id="who"></span><button type="button" id="out">Logout</button></div></div>
-  <div class="tabs" id="tabs" role="tablist"></div>
-  <div class="pane" id="pane"></div>
+  <div class="foot">IoT Solutions</div>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"></script>
-<script>window.supabase||document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"><\/script>')</script>
-<script>
-/* ---------- Supabase: login, sub users, data ---------- */
-(function(){
-  var SUPABASE_URL='https://afqgaeewsqoxiiedmqnw.supabase.co',SUPABASE_ANON_KEY='sb_publishable_gz6wp8uuxIgdq-huXXOw4Q_GQwvQ4WL';
-  var RT=[['settings','Settings'],['update','Update'],['bulk','Bulk upload']];
-  var $=function(i){return document.getElementById(i)},tab='',P=null,sb=null,rows=[];
-  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-  function em(u){return u.trim().toLowerCase()+'@nirikshak.local'}
-  function say(t,bad){var e=$('say');if(e){e.textContent=t;e.className='say'+(bad?' bad':'')}}
-  try{sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY)}catch(e){console.error(e)}
-  function prof(){return sb.auth.getUser().then(function(r){var u=r.data&&r.data.user;if(!u)return null;
-    return sb.from('profiles').select('*').eq('id',u.id).single().then(function(q){return q.data||null})})}
-  function call(b){return sb.functions.invoke('clever-api',{body:b}).then(function(r){
-    if(!r.error)return r.data&&r.data.error?r.data.error:null;
-    var c=r.error.context;return c&&c.json?c.json().then(function(j){return j.error||r.error.message},function(){return r.error.message}):r.error.message})}
 
-  window.nkLogin=function(u,p){window.nkErr='';
-    if(!sb||SUPABASE_URL.indexOf('PASTE')===0){window.nkErr='Setup problem: Supabase library did not load. Check internet and reload.';console.error('Supabase not ready');return Promise.resolve(false)}
-    return sb.auth.signInWithPassword({email:em(u),password:p}).then(function(r){
-      if(r.error){window.nkErr=r.error.message;return false}
-      return prof().then(function(x){if(!x){window.nkErr='Login worked but your profile was not found.';sb.auth.signOut();return false}P=x;show();return true})});
+<script>
+  // ---------- State ----------
+  let isRunning = false, timerId = null, packetsSentCount = 0;
+  const STORE_KEY = 'vtms_dash_v4', FLEET_KEY = 'vtms_fleet_db';
+
+  // Company (device model) -> Vendor ID
+  const VENDORS = [
+    { key: 'tnavic', label: 'TNAVIC', vendorId: 'TNOWTN', hmac: 'c6ec2713e99f8855' },
+    { key: 'gagan',  label: 'GAGAN',  vendorId: 'ROADRPA', hmac: '6ac1197229afb43f' }
+  ];
+  const vendorForModel = (m) => {
+    const s = String(m || '').toLowerCase();
+    return VENDORS.find(v => s.includes(v.key)) || null;
   };
 
-  function show(){
-    var sh=document.querySelector('.shell');
-    if(!P){$('app').style.display='none';sh.style.display='';return}
-    sh.style.display='none';$('app').style.display='block';
-    var adm=P.role==='admin',rt=adm?['settings','update','bulk']:P.rights;
-    $('who').textContent=P.username+' \u00b7 '+(adm?'Admin':'Sub user');
-    var t=RT.filter(function(r){return rt.indexOf(r[0])>-1});
-    if(adm)t.push(['users','Sub users']);
-    if(!t.some(function(r){return r[0]===tab}))tab=t.length?t[0][0]:'';
-    $('tabs').innerHTML=t.map(function(r){return '<button class="tab" role="tab" data-t="'+r[0]+'" aria-selected="'+(r[0]===tab)+'">'+r[1]+'</button>'}).join('');
-    pane();
+  function getApiUrl() {
+    return window.location.protocol === 'file:' ? 'http://localhost:8080/send.php' : 'send.php';
+  }
+  const API_ENDPOINT = getApiUrl();
+  const $ = (id) => document.getElementById(id);
+
+  const statusDisplay = $('statusDisplay'), statusText = $('statusText'), packetsCountEl = $('packetsCount'),
+        latencyTag = $('latencyTag'), btnSend = $('btnSend'), btnStop = $('btnStop'), terminalFeed = $('terminalFeed'),
+        lastActiveTime = $('lastActiveTime'), sendMode = $('sendMode'), intervalContainer = $('intervalContainer'),
+        timeMode = $('timeMode'), customTimeContainer = $('customTimeContainer'), customDateTime = $('customDateTime'),
+        scene = $('scene'), coreLabel = $('coreLabel');
+
+  // Clock
+  function updateClock() {
+    $('liveClock').textContent = 'IST ' + new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata' });
+  }
+  setInterval(updateClock, 1000); updateClock();
+
+  // ---------- Persistence ----------
+  const FIELD_IDS = ['vehicleNo','imei','latitude','longitude','targetIp','targetPort','vendor','swVersion','speed','heading','ignition','hmacKey','sendInterval','companySel'];
+
+  function loadSavedState() {
+    try {
+      const s = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+      FIELD_IDS.forEach(id => { if (s[id] !== undefined) $(id).value = s[id]; });
+      if (s.sendMode) sendMode.value = s.sendMode;
+      if (s.timeMode) timeMode.value = s.timeMode;
+      if (s.sendLgn) $('sendLgn').checked = true;
+      packetsSentCount = parseInt(s.packetsCount) || 0;
+      packetsCountEl.textContent = packetsSentCount;
+    } catch (e) {}
+    { const vv = VENDORS.find(x => x.key === $('companySel').value); if (vv && ($('hmacKey').value === 'b47beee6cd77bec2' || !$('hmacKey').value)) $('hmacKey').value = vv.hmac; }
+    handleModeChange(); handleTimeModeChange();
+  }
+  function saveState() {
+    try {
+      const s = { sendMode: sendMode.value, timeMode: timeMode.value, sendLgn: $('sendLgn').checked, packetsCount: packetsSentCount };
+      FIELD_IDS.forEach(id => { s[id] = $(id).value; });
+      localStorage.setItem(STORE_KEY, JSON.stringify(s));
+    } catch (e) {}
   }
 
-  function pane(){
-    var h='',S='<p class="say" id="say"></p>';
-    if(!tab)h='<h3>No access yet</h3><p class="note">Your admin has not given you any rights. Ask your admin to enable Settings, Update or Bulk upload for your ID.</p>';
-    else if(tab==='settings'){
-      h='<h3>Settings</h3><div class="fr"><input type="text" id="sl" placeholder="Speed alert limit (km/h)"><select id="rs"><option value="10">Refresh every 10 sec</option><option value="30">Refresh every 30 sec</option><option value="60">Refresh every 60 sec</option></select></div><button class="go" data-act="saveSet">Save settings</button>'+S;
-      $('pane').innerHTML=h;
-      sb.from('app_settings').select('*').eq('id',1).single().then(function(r){if(r.data){$('sl').value=r.data.speed_limit||'';$('rs').value=r.data.refresh_sec||30}});return;
+  function handleModeChange() { intervalContainer.style.display = sendMode.value === 'repeat' ? 'flex' : 'none'; saveState(); }
+  function handleTimeModeChange() {
+    const m = timeMode.value;
+    customTimeContainer.style.display = m === 'custom' ? 'flex' : 'none';
+    if (m === 'custom' && !customDateTime.value) {
+      const n = new Date();
+      customDateTime.value = new Date(n.getTime() - n.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
     }
-    else if(tab==='update')h='<h3>Update vehicle</h3><div class="fr"><input type="text" id="vn" list="vl" placeholder="Vehicle number (GJ05AB1234)" autocomplete="off"><datalist id="vl"></datalist><input type="text" id="im" inputmode="numeric" maxlength="15" placeholder="IMEI (15 digits)"></div><p class="note" id="vh" style="margin:-4px 0 10px"></p><div class="fr"><input type="text" id="la" inputmode="decimal" placeholder="Latitude (e.g. 21.1702)"><input type="text" id="lo" inputmode="decimal" placeholder="Longitude (e.g. 72.8311)"></div><div class="fr"><input type="text" id="dn" placeholder="Driver name"><select id="st"><option>Active</option><option>Inactive</option><option>Under maintenance</option></select></div><button class="go" data-act="saveVeh">Save location &amp; update</button>'+S;
-    else if(tab==='bulk'){rows=[];h='<h3>Bulk upload</h3><p class="note" style="margin-bottom:12px">CSV with header columns: vehicle_no, imei. IMEI is 15 digits (keep the IMEI column as Text in Excel).</p><div class="fr"><input type="file" id="bf" accept=".csv,text/csv"></div><div id="bp" class="note"></div>'+S}
-    else if(tab==='users'){
-      h='<h3>Create sub user</h3><div class="fr"><input type="text" id="nu" placeholder="Username" autocomplete="off"><input type="password" id="np" placeholder="Password (min 6 characters)" autocomplete="new-password"></div><div class="rt">'+RT.map(function(r){return '<label><input type="checkbox" name="nr" value="'+r[0]+'"> '+r[1]+'</label>'}).join('')+'</div><button class="go" id="mk">Create sub user</button>'+S+'<div class="tw" id="ut"></div>';
-      $('pane').innerHTML=h;list();return;
-    }
-    $('pane').innerHTML=h;
+    saveState();
   }
 
-  function list(){
-    sb.from('profiles').select('id,username,rights').eq('role','sub').order('username').then(function(r){
-      var us=r.data||[];
-      $('ut').innerHTML=us.length?'<table><tr><th>Username</th>'+RT.map(function(x){return '<th>'+x[1]+'</th>'}).join('')+'<th></th></tr>'+us.map(function(s){
-        return '<tr data-id="'+s.id+'"><td>'+esc(s.username)+'</td>'+RT.map(function(x){return '<td><input type="checkbox" data-r="'+x[0]+'" aria-label="'+esc(s.username)+' '+x[1]+'"'+(s.rights.indexOf(x[0])>-1?' checked':'')+'></td>'}).join('')+'<td><button class="del" data-del="'+esc(s.username)+'">Delete</button></td></tr>'}).join('')+'</table>'
-        :'<p class="note">No sub users yet. Create one above and choose what they can see.</p>';
-    });
+  function setStatus(state, text) { statusDisplay.className = 'st ' + state; statusText.textContent = text; }
+  function appendLog(tag, type, msg) {
+    const t = new Date().toLocaleTimeString('en-GB');
+    lastActiveTime.textContent = t;
+    const d = document.createElement('div');
+    d.className = 'le';
+    d.innerHTML = `<span class="tag ${type}">${tag}</span> [${t}] ${msg}`;
+    terminalFeed.appendChild(d);
+    const lm = $('lastMsg'); if (lm) lm.textContent = (tag + ': ' + msg.replace(/<[^>]*>/g, '')).slice(0, 110);
+    terminalFeed.scrollTop = terminalFeed.scrollHeight;
+  }
+  function resetCounter() {
+    if (isRunning) return;
+    packetsSentCount = 0; packetsCountEl.textContent = '0'; saveState();
+    appendLog('RESET', 'info', 'Counter reset to 0.');
+  }
+  function generateRandomImei() {
+    let i = '8675430';
+    for (let k = 0; k < 8; k++) i += Math.floor(Math.random() * 10);
+    $('imei').value = i; saveState();
   }
 
-  $('tabs').onclick=function(e){var b=e.target.closest('.tab');if(b){tab=b.dataset.t;show()}};
-  $('out').onclick=function(){sb.auth.signOut().then(function(){P=null;tab='';show()})};
-  var pn=$('pane'),now=function(){return new Date().toISOString()};
-  function done(r,ok){say(r.error?r.error.message:ok,!!r.error)}
+  // ---------- Fleet database ----------
+  const normVeh = (s) => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  let fleet = [];
 
-  pn.addEventListener('click',function(e){
-    var t=e.target,a=t.dataset.act;
-    if(a==='saveSet')sb.from('app_settings').update({speed_limit:parseInt($('sl').value)||null,refresh_sec:+$('rs').value,updated_at:now()}).eq('id',1).then(function(r){done(r,'Settings saved.')});
-    if(a==='saveVeh'){
-      var v=nv($('vn').value),im=$('im').value.trim(),la=parseFloat($('la').value),lo=parseFloat($('lo').value);
-      if(!v)return say('Enter the vehicle number.',1);
-      if(!/^\d{15}$/.test(im))return say('IMEI must be exactly 15 digits.',1);
-      if(!(la>=-90&&la<=90))return say('Latitude must be a number between -90 and 90.',1);
-      if(!(lo>=-180&&lo<=180))return say('Longitude must be a number between -180 and 180.',1);
-      t.disabled=true;
-      sb.from('vehicles').upsert({vehicle_no:v,imei:im,driver:$('dn').value.trim(),status:$('st').value,updated_by:P.id,updated_at:now()}).then(function(r){
-        if(r.error)return r;
-        return sb.from('vehicle_locations').insert({vehicle_no:v,imei:im,lat:la,lng:lo,created_by:P.id});
-      }).then(function(r){t.disabled=false;if(r.error)return say(r.error.message,1);say('Saved '+v+' at '+la+', '+lo+'.');$('la').value='';$('lo').value=''});
-    }
-    if(a==='upBulk'){
-      t.disabled=true;var i=0,bad=null;
-      (function next(){
-        if(i>=rows.length||bad){t.disabled=false;return say(bad?bad:rows.length+' rows uploaded.',!!bad)}
-        sb.from('vehicles').upsert(rows.slice(i,i+500)).then(function(r){if(r.error)bad=r.error.message;i+=500;next()});
-      })();
-    }
-    if(t.dataset.del){
-      if(!t.dataset.arm){t.dataset.arm=1;t.textContent='Sure? Delete';return}
-      call({action:'delete',username:t.dataset.del}).then(function(err){err?say(err,1):list()});
-    }
-    if(t.id==='mk'){
-      var u=$('nu').value.trim(),p=$('np').value,r=Array.prototype.map.call(pn.querySelectorAll('input[name=nr]:checked'),function(c){return c.value});
-      if(!/^[A-Za-z0-9_.-]{3,30}$/.test(u))return say('Username: 3\u201330 letters, numbers, . _ -',1);
-      if(p.length<6)return say('Password needs at least 6 characters.',1);
-      call({action:'create',username:u,password:p,rights:r}).then(function(err){if(err)return say(err,1);$('nu').value='';$('np').value='';say('Sub user \u201c'+u+'\u201d created.');list()});
-    }
-  });
-  pn.addEventListener('change',function(e){
-    var t=e.target;
-    if(t.dataset.r){var tr=t.closest('tr'),r=Array.prototype.map.call(tr.querySelectorAll('[data-r]:checked'),function(c){return c.dataset.r});
-      sb.from('profiles').update({rights:r}).eq('id',tr.dataset.id).then(function(x){if(x.error)say(x.error.message,1)})}
-    if(t.id==='bf'&&t.files[0]){
-      var fr=new FileReader();fr.onload=function(){
-        var L=String(fr.result).split(/\r?\n/).filter(function(x){return x.trim()}),H=(L.shift()||'').split(',').map(function(x){return x.trim().toLowerCase()});
-        var iv=H.indexOf('vehicle_no'),im=H.indexOf('imei'),sk=0,mp={};
-        if(iv<0||im<0){rows=[];return $('bp').innerHTML='Header must have <b>vehicle_no</b> and <b>imei</b> columns.'}
-        L.forEach(function(l){var c=l.split(',').map(function(x){return x.trim()}),v=nv(c[iv]||''),m=c[im]||'';
-          if(v&&/^\d{15}$/.test(m))mp[v]={vehicle_no:v,imei:m,updated_by:P.id,updated_at:now()};else sk++});
-        rows=Object.keys(mp).map(function(k){return mp[k]});
-        $('bp').innerHTML=esc(t.files[0].name)+' \u2014 '+rows.length+' rows found'+(sk?' ('+sk+' skipped: missing vehicle number or IMEI is not 15 digits)':'')+'.<br><br><button class="go" data-act="upBulk">Upload rows</button>';
-      };fr.readAsText(t.files[0]);
-    }
-  });
-  function nv(s){return String(s||'').toUpperCase().replace(/\s+/g,'')}
-  var cache=[],tm=null;
-  function match(){
-    var q=nv($('vn').value),im=$('im'),dn=$('dn'),hint=$('vh'),k=cache.filter(function(x){return x.vehicle_no===q})[0];
-    if(k){im.value=k.imei||'';im.readOnly=!!k.imei;im.dataset.auto=1;if(!dn.value||dn.dataset.auto){dn.value=k.driver||'';dn.dataset.auto=1}hint.textContent='Existing vehicle \u2014 IMEI filled automatically.'}
-    else{if(im.dataset.auto){im.value='';delete im.dataset.auto}im.readOnly=false;if(dn.dataset.auto){dn.value='';delete dn.dataset.auto}
-      hint.textContent=q.length>=4?'New vehicle \u2014 enter the IMEI manually.':''}
-  }
-  pn.addEventListener('input',function(e){
-    if(e.target.id==='dn')delete e.target.dataset.auto;
-    if(e.target.id!=='vn')return;
-    match();
-    var q=nv(e.target.value).replace(/[^A-Z0-9]/g,'');if(q.length<2)return;
-    clearTimeout(tm);tm=setTimeout(function(){
-      sb.from('vehicles').select('vehicle_no,imei,driver').or('vehicle_no.ilike.%'+q+'%,imei.ilike.%'+q+'%').limit(8).then(function(r){
-        cache=r.data||[];var dl=$('vl');if(!dl)return;
-        dl.innerHTML=cache.map(function(x){return '<option value="'+esc(x.vehicle_no)+'">'+esc(x.imei||'')+'</option>'}).join('');match();
+  function loadFleet() { try { fleet = JSON.parse(localStorage.getItem(FLEET_KEY) || '[]'); } catch (e) { fleet = []; } }
+  function saveFleet() { try { localStorage.setItem(FLEET_KEY, JSON.stringify(fleet)); } catch (e) {} }
+
+  function parseFleetText(text) {
+    const rows = [];
+    text.split(/\r?\n/).forEach(line => {
+      if (!line.trim()) return;
+      const cells = line.split(/[\t,;|]/).map(c => c.trim().replace(/^"|"$/g, '')).filter(c => c !== '');
+      let imei = '', model = '';
+      cells.forEach(c => {
+        if (!imei && /^\d{14,16}$/.test(c)) imei = c;
+        else if (!model && /tnavic|gagan/i.test(c)) model = c;
       });
-    },250);
+      const vehicle = cells.find(c => c !== imei && c !== model && /[A-Za-z]/.test(c) && /\d/.test(c));
+      if (imei && vehicle) rows.push({ imei, vehicle: vehicle.toUpperCase().replace(/\s+/g, ''), model });
+    });
+    return rows;
+  }
+
+  function mergeFleet(rows) {
+    let added = 0, updated = 0;
+    rows.forEach(r => {
+      const i = fleet.findIndex(x => normVeh(x.vehicle) === normVeh(r.vehicle));
+      if (i >= 0) { fleet[i] = r; updated++; } else { fleet.push(r); added++; }
+    });
+    saveFleet(); renderFleet();
+    return { added, updated };
+  }
+
+  function importFleet() {
+    const rows = parseFleetText($('fleetPaste').value);
+    const hint = $('importHint');
+    if (!rows.length) { hint.className = 'hint warn'; hint.textContent = 'Koi valid row nahi mili. IMEI (15 digit) + Vehicle No chahiye.'; return; }
+    const r = mergeFleet(rows);
+    const noModel = rows.filter(x => !vendorForModel(x.model)).length;
+    hint.className = 'hint ok';
+    hint.textContent = `✔ ${r.added} new, ${r.updated} updated.` + (noModel ? ` ⚠ ${noModel} row me tnavic/GAGAN nahi mila (vendor manual rahega).` : '');
+    $('fleetPaste').value = '';
+    appendLog('FLEET', 'ok', `Imported ${rows.length} vehicles.`);
+    lookupVehicle();
+  }
+
+  $('fleetFile').addEventListener('change', (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => { $('fleetPaste').value = rd.result; importFleet(); e.target.value = ''; };
+    rd.readAsText(f);
   });
-  if(sb&&SUPABASE_URL.indexOf('PASTE')!==0)sb.auth.getSession().then(function(r){if(r.data.session)prof().then(function(x){if(x){P=x;show()}})});
-})();
+
+  function clearFleet() {
+    if (!fleet.length || !confirm('Poora fleet database delete karna hai?')) return;
+    fleet = []; saveFleet(); renderFleet();
+  }
+  function downloadSample() {
+    const csv = 'IMEI,Vehicle No,Device Model\n867543051234567,GJ01AB1234,tnavic\n867543051234999,GJ05XY4321,GAGAN\n';
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+    a.download = 'fleet_sample.csv'; a.click();
+  }
+
+  function renderFleet() {
+    const q = normVeh($('fleetSearch') ? $('fleetSearch').value : '');
+    const body = $('fleetBody'); body.innerHTML = '';
+    const list = fleet.filter(r => !q || normVeh(r.vehicle).includes(q) || r.imei.includes(q));
+    list.slice(0, 200).forEach(r => {
+      const v = vendorForModel(r.model);
+      const tr = document.createElement('tr');
+      const cells = [r.vehicle, r.imei];
+      cells.forEach((t, i) => { const td = document.createElement('td'); td.textContent = t; if (i === 1) td.className = 'm'; tr.appendChild(td); });
+      const tdM = document.createElement('td'), sp = document.createElement('span');
+      sp.className = 'co ' + (v ? (v.key === 'tnavic' ? 't' : 'g') : 'n'); sp.textContent = r.model || '—'; tdM.appendChild(sp); tr.appendChild(tdM);
+      const tdV = document.createElement('td'); tdV.className = 'm'; tdV.textContent = v ? v.vendorId : '—'; tr.appendChild(tdV);
+      tr.onclick = () => { $('vehicleNo').value = r.vehicle; lookupVehicle(); saveState(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+      body.appendChild(tr);
+    });
+    $('fleetCount').textContent = `${fleet.length} vehicles` + (list.length > 200 ? ' (first 200 shown)' : '');
+    const dl = $('vehicleList'); dl.innerHTML = '';
+    fleet.slice(0, 2000).forEach(r => { const o = document.createElement('option'); o.value = r.vehicle; o.label = r.model || ''; dl.appendChild(o); });
+  }
+
+  // Vehicle number -> IMEI + company + vendor
+  function lookupVehicle() {
+    const hint = $('lookupHint');
+    const key = normVeh($('vehicleNo').value);
+    if (!key) { hint.className = 'hint'; hint.textContent = 'Vehicle number type karo — IMEI aur company auto aa jayegi.'; return; }
+    const rec = fleet.find(r => normVeh(r.vehicle) === key);
+    if (!rec) {
+      hint.className = 'hint warn';
+      hint.textContent = fleet.length ? 'Database me nahi mila — IMEI manually daalo.' : 'Fleet database khali hai — neeche bulk upload karo.';
+      return;
+    }
+    $('imei').value = rec.imei;
+    const v = vendorForModel(rec.model);
+    if (v) { $('companySel').value = v.key; $('vendor').value = v.vendorId; $('hmacKey').value = v.hmac; }
+    hint.className = 'hint ok';
+    hint.textContent = `✔ IMEI ${rec.imei} • ${v ? v.label + ' → ' + v.vendorId : (rec.model || 'model n/a')}`;
+    saveState();
+  }
+
+  function handleCompanyChange() {
+    const v = VENDORS.find(x => x.key === $('companySel').value);
+    if (v) { $('vendor').value = v.vendorId; $('hmacKey').value = v.hmac; }
+    saveState();
+  }
+
+  // IMEI typed -> reverse lookup
+  function lookupImei() {
+    const im = $('imei').value.trim();
+    if (!/^\d{15}$/.test(im)) return;
+    const rec = fleet.find(r => r.imei === im);
+    if (rec) { $('vehicleNo').value = rec.vehicle; lookupVehicle(); }
+  }
+
+  // ---------- 3D core ----------
+  function setCoreLive(on) {
+    scene.classList.toggle('live', on);
+    coreLabel.textContent = on ? 'Transmitting' : 'Standby';
+  }
+
+  // ---------- Send / Stop ----------
+  function startSending() {
+    if (!$('vehicleNo').value.trim()) return alert('Please enter a Vehicle Number.');
+    if (!$('imei').value.trim()) return alert('Please enter an IMEI.');
+    if (!$('targetIp').value.trim() || !$('targetPort').value.trim()) return alert('Please enter Target IP and Port.');
+    saveState();
+    isRunning = true; btnSend.disabled = true; btnStop.disabled = false;
+    setCoreLive(true);
+    sendPacketCycle();
+  }
+  function stopSending() {
+    isRunning = false;
+    if (timerId) { clearTimeout(timerId); timerId = null; }
+    btnSend.disabled = false; btnStop.disabled = true;
+    setStatus('stopped', 'STOPPED');
+    appendLog('HALTED', 'err', 'Transmission stopped by user.');
+    setCoreLive(false);
+  }
+
+  async function sendPacketCycle() {
+    if (!isRunning) return;
+    const vehicleNo = $('vehicleNo').value.trim().toUpperCase();
+    const imei = $('imei').value.trim();
+    const ip = $('targetIp').value.trim();
+    const port = $('targetPort').value.trim();
+    setStatus('sending', 'SENDING...');
+
+    const mode = timeMode.value;
+    const payload = {
+      action: 'send', mode: 'generator',
+      vehicle_no: vehicleNo, imei: imei,
+      latitude: $('latitude').value.trim(), longitude: $('longitude').value.trim(),
+      target_ip: ip, target_port: port,
+      time_mode: mode, packet_datetime: (mode === 'custom' && customDateTime.value) ? customDateTime.value : '',
+      vendor: $('vendor').value.trim(), software_version: $('swVersion').value.trim(),
+      speed: $('speed').value, heading: $('heading').value, ignition: $('ignition').value,
+      hmac_key: $('hmacKey').value.trim(), frame_no: packetsSentCount + 1, send_lgn: $('sendLgn').checked ? 1 : 0,
+      timeout: 4
+    };
+
+    try {
+      const t0 = Date.now();
+      const response = await fetch(API_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      const res = await response.json();
+      const rt = Date.now() - t0;
+      latencyTag.textContent = `${res.latency_ms || rt} ms`;
+
+      if (res.success) {
+        packetsSentCount++; packetsCountEl.textContent = packetsSentCount; saveState();
+        setStatus('success', `SENT #${packetsSentCount}`);
+        const ti = res.packet_details ? ` [Time: ${res.packet_details.time_field} ${res.packet_details.time_zone || 'GMT'}]` : '';
+        const ack = res.ack && res.ack.received ? `ACK: ${res.ack.hex}` : 'Dispatched OK';
+        appendLog('SENT', 'ok', `<strong>#${packetsSentCount}</strong> [${vehicleNo}] [${payload.vendor}] &rarr; ${res.ip}:${res.port} (${res.latency_ms || rt}ms)${ti} • ${ack}`);
+        if (res.sent_packets && res.sent_packets.nr) {
+          const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          appendLog('PACKET', 'info', `<code>${esc(res.sent_packets.nr.trim())}</code>`);
+        }
+        setTimeout(() => checkVTMSLive(true), 2500);
+      } else {
+        setStatus('error', 'FAILED');
+        appendLog('FAIL', 'err', `Connection failed: ${res.error || 'Server error'}`);
+      }
+    } catch (err) {
+      if (window.location.protocol === 'file:') {
+        const rt = Math.floor(Math.random() * 25) + 38;
+        latencyTag.textContent = `${rt} ms`;
+        packetsSentCount++; packetsCountEl.textContent = packetsSentCount; saveState();
+        setStatus('success', `SENT #${packetsSentCount}`);
+        appendLog('PREVIEW', 'ok', `<strong>#${packetsSentCount}</strong> [${vehicleNo}] &rarr; ${ip}:${port} • Local preview only (localhost:8080 PHP server chalao for real TCP)`);
+      } else {
+        setStatus('error', 'NET ERROR');
+        appendLog('ERROR', 'err', `Network error: ${err.message}`);
+      }
+    }
+
+    if (isRunning) {
+      if (sendMode.value === 'repeat') {
+        timerId = setTimeout(sendPacketCycle, parseInt($('sendInterval').value) || 3000);
+      } else {
+        stopSending(); setStatus('idle', 'COMPLETED');
+      }
+    }
+  }
+
+  // ---------- Portal check ----------
+  async function checkVTMSLive(isAuto = false) {
+    const vehicleNo = $('vehicleNo').value.trim().toUpperCase();
+    if (!vehicleNo) { if (!isAuto) alert('Please enter a Vehicle Number.'); return; }
+    const btn = $('btnCheckVtms'), sEl = $('vtmsServerTime'), rEl = $('vtmsReceivedDate'),
+          msg = $('vtmsStatusMsg'), badge = $('vtmsBadge');
+    btn.disabled = true; msg.textContent = 'Querying Gujarat VTMS portal...';
+    try {
+      const res = await fetch(`${API_ENDPOINT}?action=check_vtms&vehicle_no=${encodeURIComponent(vehicleNo)}`);
+      const data = await res.json();
+      if (data.success) {
+        const sTime = data.server_time || 'N/A', rDate = data.received_date || 'N/A';
+        sEl.textContent = sTime; rEl.textContent = rDate;
+        let note = '';
+        const parse = (str) => {
+          const p = str.trim().split(' '); if (p.length !== 2) return null;
+          const d = p[0].split('/'), t = p[1].split(':');
+          return (d.length === 3 && t.length === 3) ? new Date(d[2], d[1] - 1, d[0], t[0], t[1], t[2]).getTime() : null;
+        };
+        const sMs = parse(sTime), rMs = parse(rDate);
+        if (sMs && rMs) {
+          const diff = Math.round((rMs - sMs) / 1000);
+          badge.style.display = 'inline-block';
+          if (Math.abs(diff) <= 180) { badge.className = 'badge'; badge.textContent = 'IN SYNC'; note = ` • ✅ In sync (${Math.abs(diff)}s)`; }
+          else if (diff > 180) { badge.className = 'badge warn'; badge.textContent = `+${Math.round(diff / 60)}m AHEAD`; note = ` • ⚠️ Future record locked (+${Math.round(diff / 60)}m)`; }
+        }
+        msg.textContent = `Vehicle: ${vehicleNo} • Speed: ${data.speed ?? '0'} km/h${note}`;
+        appendLog('VTMS', 'ok', `servertime = <code>${sTime}</code> | received_Date = <code>${rDate}</code>`);
+      } else {
+        msg.textContent = data.message || 'No record found on VTMS portal.';
+        if (!isAuto) appendLog('VTMS', 'err', `Portal: ${data.message || 'No record found'}`);
+      }
+    } catch (err) {
+      msg.textContent = `Portal check failed: ${err.message}`;
+    } finally { btn.disabled = false; }
+  }
+
+
+  // ---------- Settings UI ----------
+  function toggleSettings() {
+    const b = $('settingsBody'), open = b.style.display === 'none';
+    b.style.display = open ? 'block' : 'none';
+    $('setArrow').textContent = open ? 'Hide ▴' : 'Show ▾';
+  }
+  document.querySelectorAll('#tabs .tab').forEach(t => t.addEventListener('click', () => {
+    document.querySelectorAll('#tabs .tab').forEach(x => x.classList.toggle('active', x === t));
+    document.querySelectorAll('.pane').forEach(p => p.style.display = (p.id === 'pane-' + t.dataset.tab) ? 'block' : 'none');
+  }));
+
+  // ---------- Events / init ----------
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.ctrlKey && !isRunning) startSending();
+    else if (e.key === 'Escape' && isRunning) stopSending();
+  });
+  FIELD_IDS.forEach(id => { $(id).addEventListener('input', saveState); $(id).addEventListener('change', saveState); });
+  $('sendLgn').addEventListener('change', saveState);
+  $('vehicleNo').addEventListener('input', lookupVehicle);
+  $('vehicleNo').addEventListener('change', lookupVehicle);
+  $('imei').addEventListener('input', lookupImei);
+
+  loadFleet(); renderFleet(); loadSavedState();
 </script>
 </body>
 </html>
