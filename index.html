@@ -364,6 +364,26 @@
   <div class="foot">IoT Solutions</div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"></script>
+<script>window.supabase||document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"><\/script>')</script>
+<script>
+/* ---------- Supabase config (copied from Index.html) ---------- */
+(function(){
+  var SUPABASE_URL='https://afqgaeewsqoxiiedmqnw.supabase.co',SUPABASE_ANON_KEY='sb_publishable_gz6wp8uuxIgdq-huXXOw4Q_GQwvQ4WL';
+  var sb=null;
+  function em(u){return u.trim().toLowerCase()+'@nirikshak.local'}
+  try{sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY)}catch(e){console.error(e)}
+  window.sb=sb; window.SUPABASE_URL=SUPABASE_URL;
+  window.nkProfile=function(){return sb.auth.getUser().then(function(r){var u=r.data&&r.data.user;if(!u)return null;
+    return sb.from('profiles').select('*').eq('id',u.id).single().then(function(q){return q.data||null})})};
+  window.nkCall=function(b){return sb.functions.invoke('clever-api',{body:b}).then(function(r){
+    if(!r.error)return r.data&&r.data.error?r.data.error:null;
+    var c=r.error.context;return c&&c.json?c.json().then(function(j){return j.error||r.error.message},function(){return r.error.message}):r.error.message})};
+  window.nkSignIn=function(u,p){return sb.auth.signInWithPassword({email:em(u),password:p})};
+  window.nkSignOut=function(){return sb.auth.signOut()};
+})();
+</script>
+
 <script>
   // ---------- State ----------
   let isRunning = false, timerId = null, packetsSentCount = 0;
