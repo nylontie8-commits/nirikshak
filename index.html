@@ -166,8 +166,137 @@
   .fleet{margin-top:0}
   @media(max-width:1100px){.grid,.fgrid,.core{grid-template-columns:1fr}}
 </style>
+
+<style id="nk-auth-css">
+/* ===== Nirikshak login (new) ===== */
+body:not(.authed) .wrap{display:none}
+body.authed #loginView{display:none}
+#loginView{position:fixed;inset:0;z-index:1000;display:grid;grid-template-columns:1.05fr .95fr;font-family:'Plus Jakarta Sans',sans-serif;background:#f5f6f9;color:#1d2433}
+.lv-left{position:relative;overflow:hidden;color:#fff;background:radial-gradient(900px 600px at 72% 42%,#37424f 0%,transparent 62%),linear-gradient(160deg,#1a2029,#2a3340 60%,#212934)}
+.lv-contours,.lv-route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.lv-copy{position:absolute;left:clamp(28px,5vw,72px);top:11vh;max-width:560px;z-index:3}
+.lv-copy h2{font-size:clamp(28px,3.5vw,48px);font-weight:700;line-height:1.08;letter-spacing:-1px}
+.lv-copy p{margin-top:18px;font-size:clamp(14px,1.2vw,17px);line-height:1.55;color:rgba(255,255,255,.74);max-width:470px}
+.lv-stage{position:absolute;left:0;right:0;bottom:140px;height:340px;perspective:900px;perspective-origin:50% 5%;--rx:62deg;--rz:-8deg;--run:62vw;z-index:2}
+.lv-world{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateZ(var(--rz));transition:transform .25s ease-out}
+.lv-floor{position:absolute;left:-30%;top:-60px;width:160%;height:330px;transform:translateZ(-3px);
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:42px 42px}
+.lv-road{position:absolute;left:-30%;width:160%;top:36px;height:132px;transform:translateZ(-1px);background:#12161c;
+  border-top:3px solid rgba(201,163,90,.55);border-bottom:3px solid rgba(201,163,90,.55);box-shadow:0 0 70px rgba(201,163,90,.14)}
+.lv-road::after{content:"";position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;background:repeating-linear-gradient(90deg,#e9dfc3 0 34px,transparent 34px 70px)}
+.lv-lane{position:absolute;inset:0;transform-style:preserve-3d}
+.nk-truck{position:absolute;left:0;width:76px;height:30px;transform-style:preserve-3d;animation:nkdrive 17s linear infinite}
+@keyframes nkdrive{from{transform:translateX(-140px)}to{transform:translateX(var(--run))}}
+.cb,.fc{position:absolute;transform-style:preserve-3d}
+.fc{display:block;left:0;top:0}
+.nk-pin{position:absolute;left:26px;top:14px;width:30px;height:38px;transform-origin:50% 0;transform:translateZ(92px) rotateX(-90deg);animation:nkbob 2.4s ease-in-out infinite}
+@keyframes nkbob{0%,100%{transform:translateZ(92px) rotateX(-90deg)}50%{transform:translateZ(104px) rotateX(-90deg)}}
+.lv-feats{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);z-index:3;list-style:none}
+.lv-feats li{display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px 8px 26px;font-size:14px;font-weight:600;text-align:center;border-left:1px solid rgba(255,255,255,.1)}
+.lv-feats li:first-child{border-left:0}
+.lv-ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#6a5530,#3e3320);border:1px solid rgba(201,163,90,.7);box-shadow:0 5px 0 #231c0e,0 10px 18px rgba(0,0,0,.35)}
+.lv-ic svg{width:21px;height:21px;stroke:#e5c585;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lv-right{position:relative;display:grid;place-items:center;padding:24px;perspective:1200px;
+  background:radial-gradient(circle,rgba(30,40,60,.09) 1px,transparent 1.5px) 0 0/22px 22px,#f6f7fa;overflow:hidden}
+.lv-card{position:relative;width:min(440px,100%);background:#fff;border-radius:8px;padding:34px 36px 32px;transform-style:preserve-3d;
+  transition:transform .2s ease-out;box-shadow:0 2px 4px rgba(20,25,40,.08),0 30px 60px rgba(40,45,70,.18)}
+.lv-card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:#e4dccb;transform:translateZ(-16px) translate(9px,11px);box-shadow:0 36px 60px rgba(40,45,70,.2)}
+.lv-card.shake{animation:nkshake .35s}
+@keyframes nkshake{20%{margin-left:-9px}40%{margin-left:8px}60%{margin-left:-5px}80%{margin-left:3px}}
+.lv-logo{display:flex;align-items:center;gap:12px;transform:translateZ(34px);margin-bottom:22px}
+.lv-logo b{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:26px;letter-spacing:2px;color:#1b2540}
+.lv-logo i{width:1px;height:28px;background:#c9ccd6}
+.lv-logo svg{width:30px;height:30px}
+.lv-card h1{font-size:30px;font-weight:700;letter-spacing:-.6px;transform:translateZ(18px)}
+.lv-sub{margin:6px 0 22px;color:#59627a;font-size:15px}
+.lv-card label{font-size:13.5px;font-weight:600;color:#2a3350;text-transform:none;letter-spacing:0;margin:0 0 8px}
+.lv-in{position:relative;margin-bottom:18px}
+.lv-in>svg{position:absolute;left:16px;top:50%;width:16px;height:16px;margin-top:-8px;stroke:#7e879c;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.lv-in input{width:100%;height:50px;border:1px solid #d9e0f3;border-radius:9px;padding:0 46px 0 44px;background:#e8effd;font:500 14.5px 'Plus Jakarta Sans',sans-serif;color:#1d2433;outline:none;box-shadow:inset 0 2px 4px rgba(40,60,120,.1);transition:.2s}
+.lv-in input:focus{border-color:#a8803a;background:#f1f5ff;box-shadow:0 0 0 3px rgba(168,128,58,.2)}
+.lv-eye{position:absolute;right:8px;top:50%;margin-top:-17px;width:34px;height:34px;border:0;background:none;cursor:pointer;display:grid;place-items:center;border-radius:8px}
+.lv-eye svg{width:18px;height:18px;stroke:#59627a;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lv-row{display:flex;justify-content:space-between;align-items:center;margin:2px 0 18px;font-size:14px}
+.lv-row label{display:flex;align-items:center;gap:9px;margin:0;cursor:pointer}
+.lv-row input{accent-color:#8a6526;width:16px;height:16px}
+.lv-row a{color:#8a5a17;font-weight:600;text-decoration:none;cursor:pointer}
+.lv-err{min-height:20px;margin:-6px 0 8px;font-size:13px;font-weight:600;color:#c0264a}
+.lv-btn{width:100%;height:50px;border:0;border-radius:9px;cursor:pointer;font:700 16px 'Plus Jakarta Sans',sans-serif;color:#fff;transform:translateZ(26px);
+  background:linear-gradient(180deg,#b38a42,#7b5a22);box-shadow:0 5px 0 #553b10,0 16px 24px rgba(85,59,16,.38);transition:transform .12s,box-shadow .12s}
+.lv-btn:hover{filter:brightness(1.07)}
+.lv-btn:active{transform:translateZ(26px) translateY(4px);box-shadow:0 1px 0 #553b10,0 6px 12px rgba(85,59,16,.3)}
+.lv-or{display:flex;align-items:center;gap:12px;margin:22px 0 16px;color:#7e879c;font-size:12.5px;font-weight:600}
+.lv-or::before,.lv-or::after{content:"";flex:1;height:1px;background:#e1e4ec}
+.lv-ghost{width:100%;height:48px;border-radius:9px;border:1px solid #d6dbe8;background:#fff;color:#243052;font:600 15px 'Plus Jakarta Sans',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 3px 0 #d6dbe8}
+.lv-ghost:hover{background:#f7f8fc}
+.lv-ghost svg{width:18px;height:18px;fill:#7b5a22}
+.lv-chk{display:none;margin-top:14px}
+.lv-chk.open{display:block}
+.lv-chk .lv-in{margin-bottom:10px}
+.lv-chk .lv-in input{padding-left:16px}
+.lv-chk button{height:42px;width:100%;border-radius:9px;border:0;background:#243052;color:#fff;font:600 14px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.lv-chkout{margin-top:10px;font-size:13px;font-weight:600;color:#3b4560;word-break:break-word}
+@media(max-width:900px){#loginView{grid-template-columns:1fr}.lv-left{display:none}}
+@media(prefers-reduced-motion:reduce){.nk-truck,.nk-pin{animation:none}.lv-card,.lv-world{transition:none}}
+
+/* ===== header / users panel (new) ===== */
+button.pill{cursor:pointer;font-family:inherit}
+button.pill:hover{color:var(--red)}
+.grid.single{grid-template-columns:1fr}
+input[type=password]{width:100%;background:var(--input);border:1px solid var(--card-b);border-radius:11px;padding:11px 13px;color:var(--text);font-family:inherit;font-size:13.5px;font-weight:600;outline:none}
+input[type=password]:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(8,145,178,.16)}
+.usgrid{display:grid;grid-template-columns:340px 1fr;gap:22px}
+.nk-perms{display:flex;gap:16px;flex-wrap:wrap;margin:6px 0 14px}
+.nk-mini{background:rgba(79,70,229,.08);border:1px solid var(--card-b);color:var(--muted);font:700 11px 'Plus Jakarta Sans',sans-serif;padding:5px 9px;border-radius:8px;cursor:pointer;margin-right:6px}
+.nk-mini:hover{background:var(--violet);color:#fff}
+@media(max-width:1100px){.usgrid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
+
+<div id="loginView">
+  <section class="lv-left" id="lvLeft">
+    <svg class="lv-contours" id="lvContours" viewBox="0 0 900 700" preserveAspectRatio="xMidYMid slice"></svg>
+    <svg class="lv-route" viewBox="0 0 900 700" preserveAspectRatio="none" style="opacity:.55">
+      <path d="M0 330 C190 290 330 250 520 245 S800 280 860 430" fill="none" stroke="#e5c585" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 10"/>
+      <circle cx="300" cy="280" r="8" fill="#f1d9a0"/><circle cx="640" cy="262" r="7" fill="#f1d9a0"/>
+    </svg>
+    <div class="lv-stage" id="lvStage"><div class="lv-world"><div class="lv-floor"></div><div class="lv-road"></div><div class="lv-lane" id="lvLane"></div></div></div>
+    <ul class="lv-feats">
+      <li><span class="lv-ic"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>Real-time Location</li>
+      <li><span class="lv-ic"><svg viewBox="0 0 24 24"><path d="M12 3v18M6 6h10l2 2.5-2 2.5H6zM18 13H8l-2 2.5L8 18h10z"/></svg></span>Route Tracking</li>
+      <li><span class="lv-ic"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg></span>Trip History</li>
+      <li><span class="lv-ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/></svg></span>Safe &amp; Efficient Transport</li>
+    </ul>
+  </section>
+  <section class="lv-right" id="lvRight">
+    <div class="lv-card" id="lvCard">
+      <div class="lv-logo"><b>NIRIKSHAK</b><i></i>
+        <svg viewBox="0 0 32 32"><path d="M5 12h22l-2 11H7z" fill="#c25a8a"/><path d="M9 12l2-5h10l2 5" fill="#8a6bd1"/><circle cx="11" cy="26" r="2.5" fill="#6a4a9a"/><circle cx="21" cy="26" r="2.5" fill="#6a4a9a"/></svg></div>
+      <h1>Welcome back</h1>
+      <p class="lv-sub">Login to your Nirikshak account</p>
+      <form id="lvForm" autocomplete="on" novalidate>
+        <label for="lvUser">Username</label>
+        <div class="lv-in"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+          <input id="lvUser" type="text" autocomplete="username" placeholder="Enter your username"></div>
+        <label for="lvPass">Password</label>
+        <div class="lv-in"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          <input id="lvPass" type="password" autocomplete="current-password" placeholder="Enter your password">
+          <button type="button" class="lv-eye" id="lvEye" aria-label="Show password"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+        <div class="lv-row"><label><input type="checkbox" id="lvRemember"> Remember me</label><a id="lvForgot">Forgot password?</a></div>
+        <div class="lv-err" id="lvErr" role="alert"></div>
+        <button type="submit" class="lv-btn">Login</button>
+      </form>
+      <div class="lv-or">OR</div>
+      <button type="button" class="lv-ghost" id="lvChk"><svg viewBox="0 0 32 32"><path d="M2 10h18v12H2zM20 14h6l4 4v4H20z"/><circle cx="8" cy="24" r="3"/><circle cx="24" cy="24" r="3"/></svg>Check your vehicle's status</button>
+      <div class="lv-chk" id="lvChkBox">
+        <div class="lv-in"><input id="lvVeh" type="text" placeholder="Vehicle number, e.g. GJ01AB1234" style="text-transform:uppercase"></div>
+        <button type="button" id="lvGo">Check status</button>
+        <div class="lv-chkout" id="lvChkOut"></div>
+      </div>
+    </div>
+  </section>
+</div>
 <div class="wrap">
 
   <div class="top">
@@ -181,7 +310,7 @@
   <div class="grid">
 
     <!-- LEFT : only the essentials -->
-    <div class="card">
+    <div class="card" id="cardDispatch">
       <div class="card-h"><span class="card-t">Dispatch</span><span class="card-s">Direct TCP socket</span></div>
       <form id="vtmsForm" onsubmit="event.preventDefault();">
         <div class="row">
@@ -243,7 +372,7 @@
   </div>
 
   <!-- SETTINGS ROW -->
-  <div class="card settings">
+  <div class="card settings" id="cardSettings">
     <div class="card-h" style="margin-bottom:0;padding-bottom:0;border:0;cursor:pointer" onclick="toggleSettings()">
       <span class="card-t">⚙ Settings</span>
       <span class="card-s" id="setArrow">Show ▾</span>
@@ -376,7 +505,7 @@
   window.sb=sb; window.SUPABASE_URL=SUPABASE_URL; window.SUPABASE_ANON_KEY=SUPABASE_ANON_KEY;
   window.nkProfile=function(){return sb.auth.getUser().then(function(r){var u=r.data&&r.data.user;if(!u)return null;
     return sb.from('profiles').select('*').eq('id',u.id).single().then(function(q){return q.data||null})})};
-  window.nkCall=function(b){return sb.functions.invoke('clever-api',{body:b}).then(function(r){
+  window.nkCall=function(b){return sb.functions.invoke('smart-handler',{body:b}).then(function(r){
     if(!r.error)return r.data&&r.data.error?r.data.error:null;
     var c=r.error.context;return c&&c.json?c.json().then(function(j){return j.error||r.error.message},function(){return r.error.message}):r.error.message})};
   window.nkSignIn=function(u,p){return sb.auth.signInWithPassword({email:em(u),password:p})};
@@ -384,6 +513,192 @@
 })();
 </script>
 
+
+<script>
+/* ---------- Nirikshak login + sub-user rights (Supabase) ---------- */
+(function(){
+  var PERMS=[['settings','Settings'],['update','Update'],['bulk','Bulk upload']];
+  var MAP={pk:'settings',nw:'settings',tm:'settings',pt:'settings',lg:'settings',fl:'bulk',us:'admin'};
+  var $=function(id){return document.getElementById(id)};
+
+  /* ----- 3D scene (trucks built from CSS cuboids) ----- */
+  function cb(x,y,z,W,D,H,c){
+    var f=function(w,h,bg,t){return '<i class="fc" style="width:'+w+'px;height:'+h+'px;background:'+bg+';'+t+'"></i>'};
+    return '<div class="cb" style="left:'+x+'px;top:'+y+'px;width:'+W+'px;height:'+D+'px;transform:translateZ('+z+'px)">'+
+      f(W,D,c.top,'transform:translateZ('+H+'px)')+f(W,D,c.top,'')+
+      f(W,H,c.front,'top:'+D+'px;transform-origin:50% 0;transform:translateZ('+H+'px) rotateX(-90deg)')+
+      f(W,H,c.back||c.front,'transform-origin:50% 0;transform:translateZ('+H+'px) rotateX(-90deg)')+
+      f(H,D,c.left||c.front,'transform-origin:0 0;transform:rotateY(-90deg)')+
+      f(H,D,c.right||c.front,'left:'+W+'px;transform-origin:0 0;transform:rotateY(-90deg)')+'</div>';
+  }
+  function truck(y,delay,dur){
+    var dark={top:'#20252d',front:'#171b21'}, wheel={top:'#111',front:'#0b0c0e'};
+    var bed={top:'#d9b36b',front:'#c79b4d',back:'#a98238',left:'#a98238',right:'#e1bf80'};
+    var coal={top:'#25211d',front:'#181513',left:'#181513',right:'#2d2823'};
+    var cab={top:'#7487a3',front:'linear-gradient(#a9c0dc,#a9c0dc) 20% 22%/58% 38% no-repeat,#566580',right:'linear-gradient(#a9c0dc,#a9c0dc) 25% 22%/50% 38% no-repeat,#4a5870',left:'#3f4c62'};
+    var h=cb(0,2,5,76,24,5,dark)+cb(0,0,10,48,28,16,bed)+cb(5,4,26,38,20,6,coal)+cb(50,1,5,24,26,24,cab);
+    [6,34,56].forEach(function(x){h+=cb(x,25,0,12,5,12,wheel)});
+    h+='<div class="nk-pin"><svg viewBox="0 0 30 38" width="30" height="38"><path d="M15 37C15 37 2 24 2 14a13 13 0 0 1 26 0C28 24 15 37 15 37z" fill="#e5c585" stroke="#7b5a22" stroke-width="2"/><circle cx="15" cy="14" r="5" fill="#4a3715"/></svg></div>';
+    return '<div class="nk-truck" style="top:'+y+'px;animation-duration:'+dur+'s;animation-delay:'+delay+'s">'+h+'</div>';
+  }
+  function buildScene(){
+    $('lvLane').innerHTML=truck(52,-3,17)+truck(52,-12,17)+truck(112,-7,22);
+    var svg=$('lvContours'),h='';
+    for(var r=60;r<=760;r+=46)h+='<circle cx="640" cy="360" r="'+r+'" fill="none" stroke="rgba(201,163,90,'+(r<300?.16:.09)+')" stroke-width="1.2"/>';
+    svg.innerHTML=h;
+    var st=$('lvStage');
+    $('lvLeft').addEventListener('mousemove',function(e){
+      var b=this.getBoundingClientRect(),nx=(e.clientX-b.left)/b.width-.5,ny=(e.clientY-b.top)/b.height-.5;
+      st.style.setProperty('--rx',(62-ny*8)+'deg');st.style.setProperty('--rz',(-8+nx*8)+'deg');
+    });
+    var card=$('lvCard');
+    $('lvRight').addEventListener('mousemove',function(e){
+      var b=this.getBoundingClientRect(),nx=(e.clientX-b.left)/b.width-.5,ny=(e.clientY-b.top)/b.height-.5;
+      card.style.transform='rotateY('+(nx*7)+'deg) rotateX('+(-ny*5)+'deg)';
+    });
+    $('lvRight').addEventListener('mouseleave',function(){card.style.transform=''});
+  }
+
+  /* ----- login form ----- */
+  $('lvEye').onclick=function(){var p=$('lvPass');p.type=p.type==='password'?'text':'password'};
+  $('lvForgot').onclick=function(){$('lvErr').style.color='#59627a';$('lvErr').textContent='Forgot your password? Ask your admin to reset it.'};
+  $('lvChk').onclick=function(){var b=$('lvChkBox');b.classList.toggle('open');if(b.classList.contains('open'))$('lvVeh').focus()};
+  $('lvGo').onclick=function(){
+    var v=$('lvVeh').value.trim().toUpperCase(),out=$('lvChkOut');
+    if(!v){out.textContent='Enter a vehicle number.';return}
+    out.textContent='Checking…';
+    var k=window.SUPABASE_ANON_KEY;
+    fetch(window.SUPABASE_URL+'/functions/v1/dynamic-function?action=check_vtms&vehicle_no='+encodeURIComponent(v),{headers:{apikey:k,Authorization:'Bearer '+k}})
+      .then(function(r){return r.json()})
+      .then(function(d){out.textContent=d.success?(v+' • Server time '+(d.server_time||'N/A')+' • Received '+(d.received_date||'N/A')):(d.message||'No record found.')})
+      .catch(function(e){out.textContent='Check failed: '+e.message});
+  };
+  $('lvForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=$('lvUser').value.trim(),p=$('lvPass').value,err=$('lvErr'),card=$('lvCard'),btn=document.querySelector('.lv-btn');
+    err.style.color='';err.textContent='';
+    if(!n||!p){err.textContent='Enter your username and password.';return}
+    if(!window.sb){err.textContent='Cannot reach the server. Check your internet.';return}
+    var fail=function(m){err.textContent=m;btn.disabled=false;card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake')};
+    btn.disabled=true;
+    window.nkSignIn(n,p).then(function(r){
+      if(r.error){fail('Wrong username or password.');return}
+      return window.nkProfile().then(function(pr){
+        if(!pr){window.nkSignOut();fail('This account has no profile. Ask your admin.');return}
+        if($('lvRemember').checked)localStorage.setItem('nk_rem','1');else localStorage.removeItem('nk_rem');
+        sessionStorage.setItem('nk_tab','1');
+        btn.disabled=false;enter(pr);
+      });
+    }).catch(function(x){fail('Login failed: '+(x&&x.message||x))});
+  });
+
+  /* ----- apply rights ----- */
+  function enter(pr){
+    var admin=pr.role==='admin',list=pr.rights||[],P={};
+    PERMS.forEach(function(x){P[x[0]]=admin||list.indexOf(x[0])>-1});
+    document.body.classList.add('authed');
+
+    if(!$('nkWho')){
+      var pills=document.querySelector('.pills');
+      var w=document.createElement('span');w.className='pill c';w.id='nkWho';pills.insertBefore(w,pills.firstChild);
+      var o=document.createElement('button');o.type='button';o.className='pill';o.textContent='Logout';
+      o.onclick=function(){localStorage.removeItem('nk_rem');sessionStorage.removeItem('nk_tab');window.nkSignOut().then(function(){location.reload()})};
+      pills.appendChild(o);
+    }
+    $('nkWho').textContent=pr.username+(admin?' • Admin':'');
+
+    var tabs=[].slice.call(document.querySelectorAll('#tabs .tab')),first=null;
+    tabs.forEach(function(t){
+      var need=MAP[t.dataset.tab],ok=need==='admin'?admin:!!P[need];
+      t.style.display=ok?'':'none';
+      if(ok&&!first)first=t;
+    });
+    $('cardSettings').style.display=first?'':'none';
+    $('cardDispatch').style.display=P.update?'':'none';
+    document.querySelector('.grid').classList.toggle('single',!P.update);
+    if(first)first.click();
+    if(admin)renderUsers();
+  }
+
+  /* ----- Users tab (admin only) ----- */
+  function injectUsersTab(){
+    var tab=document.createElement('button');tab.type='button';tab.className='tab';tab.dataset.tab='us';tab.textContent='Users';
+    $('tabs').appendChild(tab);
+    var pane=document.createElement('div');pane.className='pane';pane.id='pane-us';pane.style.display='none';
+    var perms=PERMS.map(function(p){return '<label class="chk"><input type="checkbox" id="nkP_'+p[0]+'"> '+p[1]+'</label>'}).join('');
+    pane.innerHTML='<div class="usgrid"><div>'+
+      '<div class="f" style="margin-bottom:14px"><label for="nkNewUser">New sub-user</label><input type="text" id="nkNewUser" placeholder="Username" autocomplete="off"></div>'+
+      '<div class="f" style="margin-bottom:14px"><label for="nkNewPass">Password</label><input type="password" id="nkNewPass" placeholder="At least 6 characters" autocomplete="new-password"></div>'+
+      '<label>Rights</label><div class="nk-perms">'+perms+'</div>'+
+      '<button type="button" class="btn btn-violet" id="nkCreate">Create user</button>'+
+      '<div class="hint" id="nkHint"></div></div>'+
+      '<div><div class="tbl-wrap"><table><thead><tr><th>User</th><th>Settings</th><th>Update</th><th>Bulk upload</th><th></th></tr></thead><tbody id="nkUserBody"></tbody></table></div></div></div>';
+    $('pane-lg').parentNode.appendChild(pane);
+    $('nkCreate').onclick=function(){
+      var n=$('nkNewUser').value.trim(),p=$('nkNewPass').value,hint=$('nkHint'),btn=$('nkCreate');
+      hint.className='hint warn';
+      if(!/^[A-Za-z0-9_.-]{3,30}$/.test(n)){hint.textContent='Username: 3–30 letters, numbers, . _ -';return}
+      if(p.length<6){hint.textContent='Password must be at least 6 characters.';return}
+      var rights=PERMS.filter(function(x){return $('nkP_'+x[0]).checked}).map(function(x){return x[0]});
+      btn.disabled=true;hint.className='hint';hint.textContent='Creating…';
+      window.nkCall({action:'create',username:n,password:p,rights:rights}).then(function(er){
+        btn.disabled=false;
+        if(er){hint.className='hint warn';hint.textContent=er;return}
+        $('nkNewUser').value='';$('nkNewPass').value='';
+        PERMS.forEach(function(x){$('nkP_'+x[0]).checked=false});
+        hint.className='hint ok';hint.textContent='✔ User "'+n+'" created.';renderUsers();
+      });
+    };
+  }
+  function renderUsers(){
+    var body=$('nkUserBody');
+    window.sb.from('profiles').select('*').order('username').then(function(q){
+      body.innerHTML='';
+      if(q.error){body.innerHTML='<tr><td colspan="5">Could not load users: '+q.error.message+'</td></tr>';return}
+      q.data.forEach(function(u){
+        var tr=document.createElement('tr'),td;
+        td=document.createElement('td');td.textContent=u.username+(u.role==='admin'?' (admin)':'');tr.appendChild(td);
+        PERMS.forEach(function(p){
+          td=document.createElement('td');
+          if(u.role==='admin')td.textContent='✔';
+          else{var c=document.createElement('input');c.type='checkbox';c.checked=(u.rights||[]).indexOf(p[0])>-1;c.style.accentColor='var(--violet)';
+            c.onchange=function(){
+              var set=(u.rights||[]).filter(function(x){return x!==p[0]});if(c.checked)set.push(p[0]);
+              c.disabled=true;
+              window.sb.from('profiles').update({rights:set}).eq('id',u.id).then(function(r){
+                c.disabled=false;
+                if(r.error){alert('Could not save: '+r.error.message);c.checked=!c.checked}else u.rights=set;
+              });
+            };td.appendChild(c)}
+          tr.appendChild(td);
+        });
+        td=document.createElement('td');td.style.whiteSpace='nowrap';
+        if(u.role!=='admin'){
+          var r=document.createElement('button');r.type='button';r.className='nk-mini';r.textContent='Reset password';
+          r.onclick=function(ev){ev.stopPropagation();var np=prompt('New password for '+u.username+' (min 6 characters)');
+            if(!np||np.length<6)return;window.nkCall({action:'reset',id:u.id,password:np}).then(function(er){alert(er||'Password updated.')})};
+          var d=document.createElement('button');d.type='button';d.className='nk-mini';d.textContent='Delete';
+          d.onclick=function(ev){ev.stopPropagation();if(!confirm('Delete user '+u.username+'?'))return;
+            window.nkCall({action:'delete',id:u.id}).then(function(er){if(er)alert(er);else renderUsers()})};
+          td.appendChild(r);td.appendChild(d);
+        }
+        tr.appendChild(td);body.appendChild(tr);
+      });
+    });
+  }
+
+  injectUsersTab();
+  document.addEventListener('DOMContentLoaded',function(){
+    buildScene();
+    if(!window.sb||!window.nkProfile)return;
+    window.nkProfile().then(function(pr){
+      if(!pr)return;
+      if(localStorage.getItem('nk_rem')==='1'||sessionStorage.getItem('nk_tab')==='1')enter(pr);
+      else window.nkSignOut();
+    }).catch(function(){});
+  });
+})();
+</script>
 <script>
   // ---------- State ----------
   let isRunning = false, timerId = null, packetsSentCount = 0;
@@ -400,7 +715,7 @@
   };
 
   function getApiUrl() {
-    return (window.SUPABASE_URL || 'https://afqgaeewsqoxiiedmqnw.supabase.co') + '/functions/v1/vtms-send';
+    return (window.SUPABASE_URL || 'https://afqgaeewsqoxiiedmqnw.supabase.co') + '/functions/v1/dynamic-function';
   }
   const API_ENDPOINT = getApiUrl();
   const API_HEADERS = { 'apikey': (window.SUPABASE_ANON_KEY || 'sb_publishable_gz6wp8uuxIgdq-huXXOw4Q_GQwvQ4WL'), 'Authorization': 'Bearer ' + (window.SUPABASE_ANON_KEY || 'sb_publishable_gz6wp8uuxIgdq-huXXOw4Q_GQwvQ4WL') };
