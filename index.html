@@ -319,8 +319,8 @@ th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
       $('pane').innerHTML=h;
       sb.from('app_settings').select('*').eq('id',1).single().then(function(r){if(r.data){$('sl').value=r.data.speed_limit||'';$('rs').value=r.data.refresh_sec||30}});return;
     }
-    else if(tab==='update')h='<h3>Update vehicle</h3><div class="fr"><input type="text" id="vn" placeholder="Vehicle number (GJ05 AB 1234)"><input type="text" id="dn" placeholder="Driver name"><select id="st"><option>Active</option><option>Inactive</option><option>Under maintenance</option></select></div><button class="go" data-act="saveVeh">Update vehicle</button>'+S;
-    else if(tab==='bulk'){rows=[];h='<h3>Bulk upload</h3><p class="note" style="margin-bottom:12px">CSV with header columns: vehicle_no, driver, status.</p><div class="fr"><input type="file" id="bf" accept=".csv,text/csv"></div><div id="bp" class="note"></div>'+S}
+    else if(tab==='update')h='<h3>Update vehicle</h3><div class="fr"><input type="text" id="vn" list="vl" placeholder="Vehicle number (GJ05AB1234)" autocomplete="off"><datalist id="vl"></datalist><input type="text" id="im" inputmode="numeric" maxlength="15" placeholder="IMEI (15 digits)"></div><p class="note" id="vh" style="margin:-4px 0 10px"></p><div class="fr"><input type="text" id="la" inputmode="decimal" placeholder="Latitude (e.g. 21.1702)"><input type="text" id="lo" inputmode="decimal" placeholder="Longitude (e.g. 72.8311)"></div><div class="fr"><input type="text" id="dn" placeholder="Driver name"><select id="st"><option>Active</option><option>Inactive</option><option>Under maintenance</option></select></div><button class="go" data-act="saveVeh">Save location &amp; update</button>'+S;
+    else if(tab==='bulk'){rows=[];h='<h3>Bulk upload</h3><p class="note" style="margin-bottom:12px">CSV with header columns: vehicle_no, imei. IMEI is 15 digits (keep the IMEI column as Text in Excel).</p><div class="fr"><input type="file" id="bf" accept=".csv,text/csv"></div><div id="bp" class="note"></div>'+S}
     else if(tab==='users'){
       h='<h3>Create sub user</h3><div class="fr"><input type="text" id="nu" placeholder="Username" autocomplete="off"><input type="password" id="np" placeholder="Password (min 6 characters)" autocomplete="new-password"></div><div class="rt">'+RT.map(function(r){return '<label><input type="checkbox" name="nr" value="'+r[0]+'"> '+r[1]+'</label>'}).join('')+'</div><button class="go" id="mk">Create sub user</button>'+S+'<div class="tw" id="ut"></div>';
       $('pane').innerHTML=h;list();return;
@@ -346,8 +346,16 @@ th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
     var t=e.target,a=t.dataset.act;
     if(a==='saveSet')sb.from('app_settings').update({speed_limit:parseInt($('sl').value)||null,refresh_sec:+$('rs').value,updated_at:now()}).eq('id',1).then(function(r){done(r,'Settings saved.')});
     if(a==='saveVeh'){
-      var v=$('vn').value.trim().toUpperCase().replace(/\s+/g,' ');if(!v)return say('Enter the vehicle number.',1);
-      sb.from('vehicles').upsert({vehicle_no:v,driver:$('dn').value.trim(),status:$('st').value,updated_by:P.id,updated_at:now()}).then(function(r){done(r,'Vehicle updated.')});
+      var v=nv($('vn').value),im=$('im').value.trim(),la=parseFloat($('la').value),lo=parseFloat($('lo').value);
+      if(!v)return say('Enter the vehicle number.',1);
+      if(!/^\d{15}$/.test(im))return say('IMEI must be exactly 15 digits.',1);
+      if(!(la>=-90&&la<=90))return say('Latitude must be a number between -90 and 90.',1);
+      if(!(lo>=-180&&lo<=180))return say('Longitude must be a number between -180 and 180.',1);
+      t.disabled=true;
+      sb.from('vehicles').upsert({vehicle_no:v,imei:im,driver:$('dn').value.trim(),status:$('st').value,updated_by:P.id,updated_at:now()}).then(function(r){
+        if(r.error)return r;
+        return sb.from('vehicle_locations').insert({vehicle_no:v,imei:im,lat:la,lng:lo,created_by:P.id});
+      }).then(function(r){t.disabled=false;if(r.error)return say(r.error.message,1);say('Saved '+v+' at '+la+', '+lo+'.');$('la').value='';$('lo').value=''});
     }
     if(a==='upBulk'){
       t.disabled=true;var i=0,bad=null;
@@ -374,12 +382,34 @@ th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
     if(t.id==='bf'&&t.files[0]){
       var fr=new FileReader();fr.onload=function(){
         var L=String(fr.result).split(/\r?\n/).filter(function(x){return x.trim()}),H=(L.shift()||'').split(',').map(function(x){return x.trim().toLowerCase()});
-        var iv=H.indexOf('vehicle_no'),id=H.indexOf('driver'),is=H.indexOf('status');
-        if(iv<0){rows=[];return $('bp').innerHTML='Column <b>vehicle_no</b> not found in the header.'}
-        rows=L.map(function(l){var c=l.split(',').map(function(x){return x.trim()});return{vehicle_no:(c[iv]||'').toUpperCase(),driver:id>-1?c[id]:null,status:is>-1&&c[is]?c[is]:'Active',updated_by:P.id,updated_at:now()}}).filter(function(r){return r.vehicle_no});
-        $('bp').innerHTML=esc(t.files[0].name)+' \u2014 '+rows.length+' rows found.<br><br><button class="go" data-act="upBulk">Upload rows</button>';
+        var iv=H.indexOf('vehicle_no'),im=H.indexOf('imei'),sk=0,mp={};
+        if(iv<0||im<0){rows=[];return $('bp').innerHTML='Header must have <b>vehicle_no</b> and <b>imei</b> columns.'}
+        L.forEach(function(l){var c=l.split(',').map(function(x){return x.trim()}),v=nv(c[iv]||''),m=c[im]||'';
+          if(v&&/^\d{15}$/.test(m))mp[v]={vehicle_no:v,imei:m,updated_by:P.id,updated_at:now()};else sk++});
+        rows=Object.keys(mp).map(function(k){return mp[k]});
+        $('bp').innerHTML=esc(t.files[0].name)+' \u2014 '+rows.length+' rows found'+(sk?' ('+sk+' skipped: missing vehicle number or IMEI is not 15 digits)':'')+'.<br><br><button class="go" data-act="upBulk">Upload rows</button>';
       };fr.readAsText(t.files[0]);
     }
+  });
+  function nv(s){return String(s||'').toUpperCase().replace(/\s+/g,'')}
+  var cache=[],tm=null;
+  function match(){
+    var q=nv($('vn').value),im=$('im'),dn=$('dn'),hint=$('vh'),k=cache.filter(function(x){return x.vehicle_no===q})[0];
+    if(k){im.value=k.imei||'';im.readOnly=!!k.imei;im.dataset.auto=1;if(!dn.value||dn.dataset.auto){dn.value=k.driver||'';dn.dataset.auto=1}hint.textContent='Existing vehicle \u2014 IMEI filled automatically.'}
+    else{if(im.dataset.auto){im.value='';delete im.dataset.auto}im.readOnly=false;if(dn.dataset.auto){dn.value='';delete dn.dataset.auto}
+      hint.textContent=q.length>=4?'New vehicle \u2014 enter the IMEI manually.':''}
+  }
+  pn.addEventListener('input',function(e){
+    if(e.target.id==='dn')delete e.target.dataset.auto;
+    if(e.target.id!=='vn')return;
+    match();
+    var q=nv(e.target.value).replace(/[^A-Z0-9]/g,'');if(q.length<2)return;
+    clearTimeout(tm);tm=setTimeout(function(){
+      sb.from('vehicles').select('vehicle_no,imei,driver').or('vehicle_no.ilike.%'+q+'%,imei.ilike.%'+q+'%').limit(8).then(function(r){
+        cache=r.data||[];var dl=$('vl');if(!dl)return;
+        dl.innerHTML=cache.map(function(x){return '<option value="'+esc(x.vehicle_no)+'">'+esc(x.imei||'')+'</option>'}).join('');match();
+      });
+    },250);
   });
   if(sb&&SUPABASE_URL.indexOf('PASTE')!==0)sb.auth.getSession().then(function(r){if(r.data.session)prof().then(function(x){if(x){P=x;show()}})});
 })();
