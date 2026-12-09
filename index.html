@@ -373,7 +373,7 @@
   var sb=null;
   function em(u){return u.trim().toLowerCase()+'@nirikshak.local'}
   try{sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY)}catch(e){console.error(e)}
-  window.sb=sb; window.SUPABASE_URL=SUPABASE_URL;
+  window.sb=sb; window.SUPABASE_URL=SUPABASE_URL; window.SUPABASE_ANON_KEY=SUPABASE_ANON_KEY;
   window.nkProfile=function(){return sb.auth.getUser().then(function(r){var u=r.data&&r.data.user;if(!u)return null;
     return sb.from('profiles').select('*').eq('id',u.id).single().then(function(q){return q.data||null})})};
   window.nkCall=function(b){return sb.functions.invoke('clever-api',{body:b}).then(function(r){
@@ -400,9 +400,10 @@
   };
 
   function getApiUrl() {
-    return window.location.protocol === 'file:' ? 'http://localhost:8080/send.php' : 'send.php';
+    return (window.SUPABASE_URL || 'https://afqgaeewsqoxiiedmqnw.supabase.co') + '/functions/v1/vtms-send';
   }
   const API_ENDPOINT = getApiUrl();
+  const API_HEADERS = { 'apikey': (window.SUPABASE_ANON_KEY || 'sb_publishable_gz6wp8uuxIgdq-huXXOw4Q_GQwvQ4WL'), 'Authorization': 'Bearer ' + (window.SUPABASE_ANON_KEY || 'sb_publishable_gz6wp8uuxIgdq-huXXOw4Q_GQwvQ4WL') };
   const $ = (id) => document.getElementById(id);
 
   const statusDisplay = $('statusDisplay'), statusText = $('statusText'), packetsCountEl = $('packetsCount'),
@@ -639,7 +640,7 @@
 
     try {
       const t0 = Date.now();
-      const response = await fetch(API_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      const response = await fetch(API_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', ...API_HEADERS }, body: JSON.stringify(payload) });
       const res = await response.json();
       const rt = Date.now() - t0;
       latencyTag.textContent = `${res.latency_ms || rt} ms`;
@@ -689,7 +690,7 @@
           msg = $('vtmsStatusMsg'), badge = $('vtmsBadge');
     btn.disabled = true; msg.textContent = 'Querying Gujarat VTMS portal...';
     try {
-      const res = await fetch(`${API_ENDPOINT}?action=check_vtms&vehicle_no=${encodeURIComponent(vehicleNo)}`);
+      const res = await fetch(`${API_ENDPOINT}?action=check_vtms&vehicle_no=${encodeURIComponent(vehicleNo)}`, { headers: API_HEADERS });
       const data = await res.json();
       if (data.success) {
         const sTime = data.server_time || 'N/A', rDate = data.received_date || 'N/A';
