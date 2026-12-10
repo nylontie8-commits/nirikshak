@@ -251,23 +251,176 @@ input[type=password]:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(8,
 .nk-mini:hover{background:var(--violet);color:#fff}
 @media(max-width:1100px){.usgrid{grid-template-columns:1fr}}
 </style>
+
+<style id="nk-v2">
+/* ===== v2 dark premium theme ===== */
+:root{--bg:#070b18;--card:rgba(18,24,48,.72);--card-b:rgba(129,140,248,.2);--input:rgba(255,255,255,.05);--text:#eaf0ff;--muted:#a3b0d8;--sub:#7584b5;--cyan:#22d3ee;--violet:#8b7cff;--green:#34d399;--red:#fb7185;--amber:#fbbf24;color-scheme:dark}
+body{background:radial-gradient(900px 560px at 8% -8%,rgba(99,102,241,.35),transparent 60%),radial-gradient(800px 560px at 100% 0,rgba(34,211,238,.2),transparent 60%),radial-gradient(700px 500px at 50% 115%,rgba(168,85,247,.2),transparent 60%),var(--bg);background-attachment:fixed}
+code{color:#a5b4fc}
+.brand h1{background:linear-gradient(90deg,#a5b4fc,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo{background:linear-gradient(135deg,#6366f1,#06b6d4);box-shadow:0 8px 26px rgba(99,102,241,.5)}
+.pill{background:rgba(255,255,255,.06)}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02)),var(--card);box-shadow:0 20px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.07)}
+input[type=text],input[type=number],input[type=datetime-local],input[type=password],select,textarea{background:var(--input);color:var(--text)}
+input::placeholder,textarea::placeholder{color:#5d6b9c}
+select option{background:#121830;color:#eaf0ff}
+input[readonly]{color:var(--cyan);opacity:.9;cursor:not-allowed}
+.opts,.stat,.pbox,.tab{background:rgba(255,255,255,.05)}
+.tab:hover{color:#fff}
+.stat-v{color:#a5b4fc}.pbox .stat-v{color:var(--text)}
+.feed{background:rgba(5,8,20,.7);color:#cbd5f5}
+th{background:#171e3d;color:var(--muted)}
+td{border-top-color:rgba(129,140,248,.14)}
+.tbl-wrap{background:rgba(255,255,255,.02)}
+.btn-ghost,.nk-mini,.mini{color:var(--text);background:rgba(255,255,255,.07)}
+.vtag{color:#c4b5fd}
+.tag.ok{color:#6ee7b7}.tag.err{color:#fda4af}.tag.info{color:#67e8f9}
+tbody tr:hover{background:rgba(129,140,248,.09)}
+.btn-send{background:linear-gradient(135deg,#059669,#10b981)}
+.btn-send:disabled,.btn-stop:disabled{opacity:.3}
+.card{transition:transform .25s,box-shadow .25s}
+.top{padding-bottom:14px;border-bottom:1px solid rgba(129,140,248,.12)}
+
+/* ===== new status orb (replaces 3D cube) ===== */
+.core{grid-template-columns:220px 1fr}
+.orb{--c:129,140,248;position:relative;width:190px;height:190px;margin:auto;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,rgba(129,140,248,.35),rgba(10,15,35,.92) 70%);border:1px solid rgba(var(--c),.4);
+  box-shadow:0 0 60px rgba(var(--c),.35),inset 0 0 40px rgba(var(--c),.22);transition:.5s}
+.orb.live{--c:52,211,153}
+.orb::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 30px,rgba(var(--c),.2) 30px 31px)}
+.orb::after{content:"";position:absolute;left:50%;top:8%;bottom:8%;width:1px;background:rgba(var(--c),.18);box-shadow:0 0 0 0 transparent}
+.orb .r{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(var(--c),.6);opacity:0;animation:ping 3.2s ease-out infinite}
+.orb .r2{animation-delay:1.05s}.orb .r3{animation-delay:2.1s}
+.orb.live .r{animation-duration:1.6s}.orb.live .r2{animation-delay:.5s}.orb.live .r3{animation-delay:1s}
+@keyframes ping{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.28);opacity:0}}
+.orb .sweep{position:absolute;inset:4px;border-radius:50%;background:conic-gradient(from 0deg,rgba(var(--c),.5),transparent 26%);animation:sw 4.5s linear infinite}
+.orb.live .sweep{animation-duration:1.8s}
+@keyframes sw{to{transform:rotate(360deg)}}
+.orb .dot{position:relative;z-index:2;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(135deg,rgb(var(--c)),#06b6d4);box-shadow:0 0 34px rgba(var(--c),.75);animation:flt 3.4s ease-in-out infinite}
+.orb .dot svg{width:36px;height:36px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@keyframes flt{50%{transform:translateY(-6px)}}
+.orb .blip{position:absolute;width:8px;height:8px;border-radius:50%;background:rgb(var(--c));box-shadow:0 0 12px rgb(var(--c));animation:bl 2.4s ease-in-out infinite}
+.orb .b1{left:22%;top:26%}.orb .b2{right:18%;top:58%;animation-delay:.8s}.orb .b3{left:34%;bottom:16%;animation-delay:1.5s}
+@keyframes bl{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.2)}}
+
+/* ===== users panel ===== */
+.nk-seg{display:flex;gap:6px;background:rgba(255,255,255,.05);border:1px solid var(--card-b);border-radius:12px;padding:4px;margin-bottom:16px}
+.nk-seg button{flex:1;border:0;border-radius:9px;padding:9px;font:700 12.5px 'Plus Jakarta Sans',sans-serif;color:var(--muted);background:none;cursor:pointer}
+.nk-seg button.on{background:linear-gradient(135deg,var(--violet),#6366f1);color:#fff}
+.nk-perms{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+.nk-sub td,.nk-sub th{white-space:nowrap}
+.usgrid{grid-template-columns:360px 1fr}
+
+/* ===== login v2 ===== */
+#loginView{background:#060a16;color:#eaf0ff;grid-template-columns:1.1fr .9fr}
+.lv-left{background:radial-gradient(700px 520px at 15% 15%,rgba(99,102,241,.5),transparent 60%),radial-gradient(650px 520px at 95% 95%,rgba(6,182,212,.4),transparent 60%),#0a1024}
+.lv-stage,.lv-contours,.lv-route,.lv-feats,.lv-copy{display:none}
+.lv-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 20%,transparent 75%);mask-image:radial-gradient(circle at 50% 50%,#000 20%,transparent 75%)}
+.lv-in2{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:26px;padding:0 clamp(28px,5vw,80px);z-index:3}
+.lv-brand{display:flex;align-items:center;gap:12px;font:800 20px 'Plus Jakarta Sans',sans-serif;letter-spacing:3px}
+.lv-brand span{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#6366f1,#06b6d4);box-shadow:0 8px 26px rgba(99,102,241,.55)}
+.lv-brand svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lv-in2 h2{font-size:clamp(30px,3.8vw,54px);font-weight:800;line-height:1.05;letter-spacing:-1.5px;max-width:560px}
+.lv-in2 h2 em{font-style:normal;background:linear-gradient(90deg,#a5b4fc,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lv-in2 p{color:rgba(255,255,255,.68);font-size:clamp(14px,1.15vw,16.5px);line-height:1.6;max-width:480px;margin-top:-8px}
+.lv-map{position:relative;max-width:540px;border-radius:20px;padding:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(10px);box-shadow:0 24px 60px rgba(0,0,0,.4);animation:lvf 6s ease-in-out infinite}
+@keyframes lvf{50%{transform:translateY(-8px)}}
+.lv-map svg{display:block;width:100%;height:auto;border-radius:12px;background:rgba(5,9,22,.6)}
+.lv-chip{position:absolute;padding:7px 12px;border-radius:999px;font:700 11.5px 'Plus Jakarta Sans',sans-serif;background:rgba(10,16,36,.9);border:1px solid rgba(255,255,255,.15);color:#d6dcff;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.lv-chip b{color:#34d399}
+.lv-chip.a{right:-14px;top:22px}.lv-chip.b{left:-14px;bottom:26px}
+.lv-ft{display:flex;gap:10px;flex-wrap:wrap;max-width:560px}
+.lv-ft span{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;font:600 13px 'Plus Jakarta Sans',sans-serif;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#dbe2ff}
+.lv-ft i{width:7px;height:7px;border-radius:50%;background:#67e8f9;box-shadow:0 0 10px #67e8f9}
+.lv-right{background:radial-gradient(circle at 75% 15%,rgba(99,102,241,.2),transparent 55%),#0b1226}
+.lv-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:40px 38px 34px;backdrop-filter:blur(18px);box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.lv-card::before{display:none}
+.lv-logo,.lv-card h1,.lv-btn{transform:none}
+.lv-logo b{color:#fff}.lv-logo i{background:rgba(255,255,255,.2)}
+.lv-card h1{color:#fff}.lv-sub{color:#9aa7d0}
+.lv-card label{color:#c7d2fe}
+.lv-in input{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#fff;box-shadow:none;border-radius:12px}
+.lv-in input::placeholder{color:#6c7aa8}
+.lv-in input:focus{border-color:#818cf8;background:rgba(255,255,255,.09);box-shadow:0 0 0 3px rgba(129,140,248,.28)}
+.lv-in>svg,.lv-eye svg{stroke:#8b9bd0}
+.lv-row{color:#a3b0d8}.lv-row a{color:#a5b4fc}.lv-row input{accent-color:#6366f1}
+.lv-err{color:#fda4af}
+.lv-btn{border-radius:12px;background:linear-gradient(135deg,#6366f1,#06b6d4);box-shadow:0 12px 30px rgba(99,102,241,.45)}
+.lv-btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.lv-btn:active{transform:translateY(1px);box-shadow:0 6px 14px rgba(99,102,241,.4)}
+.lv-or{color:#6c7aa8}.lv-or::before,.lv-or::after{background:rgba(255,255,255,.12)}
+.lv-ghost{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:#e0e7ff;box-shadow:none;border-radius:12px}
+.lv-ghost:hover{background:rgba(255,255,255,.1)}.lv-ghost svg{fill:#67e8f9}
+.lv-chk button{background:#4f46e5;border-radius:12px}.lv-chkout{color:#c7d2fe}
+</style>
+<style id="nk-v3">
+/* ===== login: fit to screen height + fix icon overlap ===== */
+.lv-in input,.lv-in input[type=text],.lv-in input[type=password]{padding:0 46px 0 44px;height:clamp(44px,6.4vh,50px)}
+.lv-chk .lv-in input[type=text]{padding-left:16px}
+.lv-in{margin-bottom:clamp(10px,2vh,18px)}
+.lv-card{width:min(440px,100%);padding:clamp(24px,4.5vh,40px) 38px clamp(22px,4vh,34px)}
+.lv-logo{margin-bottom:clamp(12px,2.6vh,22px)}
+.lv-card h1{font-size:clamp(24px,3.8vh,30px)}
+.lv-sub{margin:4px 0 clamp(12px,2.6vh,22px)}
+.lv-btn{height:clamp(44px,6.4vh,50px)}
+.lv-or{margin:clamp(12px,2.4vh,22px) 0 clamp(10px,2vh,16px)}
+.lv-ghost{height:clamp(42px,6vh,48px)}
+.lv-in2{gap:clamp(12px,2.8vh,26px)}
+.lv-in2 h2{font-size:clamp(28px,5.6vh,54px)}
+.lv-in2 p{font-size:clamp(13px,2vh,16px)}
+.lv-map{width:min(500px,60vh);max-width:100%;padding:12px}
+.lv-ft{max-width:none;gap:8px}
+.lv-ft span{padding:7px 12px;font-size:12.5px}
+@media(max-height:700px){.lv-in2 p,.lv-ft{display:none}}
+
+/* ===== dashboard: compact so it fits this screen ===== */
+@media(min-width:1101px){
+ body{padding:16px 28px 28px}
+ .top{margin-bottom:14px;padding-bottom:10px}
+ .logo{width:40px;height:40px;font-size:19px}.brand h1{font-size:22px}
+ .grid,.col{gap:16px}
+ .card{padding:18px 22px}
+ .card-h{margin-bottom:12px;padding-bottom:10px}
+ .row{margin-bottom:10px;gap:12px}
+ input[type=text],input[type=number],input[type=datetime-local],input[type=password],select{padding:9px 12px}
+ .btns{margin-top:14px!important}
+ .btn{padding:13px}
+ .core{grid-template-columns:185px 1fr;gap:14px}
+ .orb{width:165px;height:165px}.orb .dot{width:62px;height:62px}.orb .dot svg{width:30px;height:30px}
+ .stats{gap:10px}.stat{padding:11px 14px}.stat-v{font-size:28px}
+ .settings{margin-top:16px}
+ .tabs{margin-bottom:14px}
+ .tbl-wrap{max-height:240px}.feed{height:200px}
+ .foot{margin-top:14px}
+}
+</style>
 </head>
 <body>
 
 <div id="loginView">
   <section class="lv-left" id="lvLeft">
-    <svg class="lv-contours" id="lvContours" viewBox="0 0 900 700" preserveAspectRatio="xMidYMid slice"></svg>
-    <svg class="lv-route" viewBox="0 0 900 700" preserveAspectRatio="none" style="opacity:.55">
-      <path d="M0 330 C190 290 330 250 520 245 S800 280 860 430" fill="none" stroke="#e5c585" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 10"/>
-      <circle cx="300" cy="280" r="8" fill="#f1d9a0"/><circle cx="640" cy="262" r="7" fill="#f1d9a0"/>
-    </svg>
-    <div class="lv-stage" id="lvStage"><div class="lv-world"><div class="lv-floor"></div><div class="lv-road"></div><div class="lv-lane" id="lvLane"></div></div></div>
-    <ul class="lv-feats">
-      <li><span class="lv-ic"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>Real-time Location</li>
-      <li><span class="lv-ic"><svg viewBox="0 0 24 24"><path d="M12 3v18M6 6h10l2 2.5-2 2.5H6zM18 13H8l-2 2.5L8 18h10z"/></svg></span>Route Tracking</li>
-      <li><span class="lv-ic"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg></span>Trip History</li>
-      <li><span class="lv-ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/></svg></span>Safe &amp; Efficient Transport</li>
-    </ul>
+    <div class="lv-grid"></div>
+    <svg class="lv-contours" id="lvContours"></svg>
+    <div class="lv-stage" id="lvStage"><div class="lv-world"><div class="lv-lane" id="lvLane"></div></div></div>
+    <div class="lv-in2">
+      <div class="lv-brand"><span><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>NIRIKSHAK</div>
+      <h2>Track every vehicle.<br><em>Every mile, live.</em></h2>
+      <p>One smart dashboard for real-time location, route tracking and trip history across your whole fleet.</p>
+      <div class="lv-map">
+        <svg viewBox="0 0 480 240">
+          <defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#818cf8"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+          <g stroke="rgba(255,255,255,.06)"><path d="M0 60H480M0 120H480M0 180H480M80 0V240M200 0V240M320 0V240M420 0V240"/></g>
+          <path id="rt" d="M30 190 C110 190 120 90 200 100 S300 190 360 120 S430 50 455 60" fill="none" stroke="url(#rg)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="2 9"/>
+          <g fill="#34d399"><circle cx="30" cy="190" r="6"/><circle cx="200" cy="100" r="5" fill="#a5b4fc"/><circle cx="455" cy="60" r="6" fill="#22d3ee"/></g>
+          <circle r="14" fill="rgba(52,211,153,.25)"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#rt"/></animateMotion></circle>
+          <circle r="6" fill="#34d399"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#rt"/></animateMotion></circle>
+        </svg>
+        <div class="lv-chip a">● <b>Live</b> · 42 vehicles</div>
+        <div class="lv-chip b">Last ping · 3 sec ago</div>
+      </div>
+      <div class="lv-ft"><span><i></i>Real-time Location</span><span><i></i>Route Tracking</span><span><i></i>Trip History</span><span><i></i>Safe &amp; Efficient</span></div>
+    </div>
   </section>
   <section class="lv-right" id="lvRight">
     <div class="lv-card" id="lvCard">
@@ -340,21 +493,10 @@ input[type=password]:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(8,
     <div class="card">
       <div class="card-h"><span class="card-t">Status</span><span class="card-s" id="coreLabel">Standby</span></div>
       <div class="core">
-        <div>
-          <div class="scene" id="scene">
-            <div class="rig">
-              <div class="ring"></div>
-              <div class="cube">
-                <div class="face f1">📡</div><div class="face f2">🛰️</div><div class="face f3">📍</div>
-                <div class="face f4">📶</div><div class="face f5">🚚</div><div class="face f6">⚡</div>
-              </div>
-              <div class="inner">
-                <div class="face i1"></div><div class="face i2"></div><div class="face i3"></div>
-                <div class="face i4"></div><div class="face i5"></div><div class="face i6"></div>
-              </div>
-            </div>
-          </div>
-          <div class="shadow"></div>
+        <div class="orb" id="scene">
+          <span class="r r1"></span><span class="r r2"></span><span class="r r3"></span><div class="sweep"></div>
+          <span class="blip b1"></span><span class="blip b2"></span><span class="blip b3"></span>
+          <div class="dot"><svg viewBox="0 0 24 24"><path d="M2 8h11v9H2zM13 11h5l3 3v3h-8z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg></div>
         </div>
         <div class="stats">
           <div class="stat wide">
@@ -414,7 +556,7 @@ input[type=password]:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(8,
       <!-- Network -->
       <div class="pane" id="pane-nw" style="display:none">
         <div class="row three">
-          <div class="f"><label for="targetIp">Target IP</label><input type="text" id="targetIp" value="103.234.162.150"></div>
+          <div class="f"><label for="targetIp">Target IP (fixed)</label><input type="text" id="targetIp" value="103.234.162.150"></div>
           <div class="f"><label for="targetPort">Port</label><input type="number" id="targetPort" value="5001"></div>
           <div class="f"><label for="sendMode">Mode</label>
             <select id="sendMode" onchange="handleModeChange()"><option value="repeat" selected>Continuous</option><option value="single">Single packet</option></select></div>
@@ -517,8 +659,7 @@ input[type=password]:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(8,
 <script>
 /* ---------- Nirikshak login + sub-user rights (Supabase) ---------- */
 (function(){
-  var PERMS=[['settings','Settings'],['update','Update'],['bulk','Bulk upload']];
-  var MAP={pk:'settings',nw:'settings',tm:'settings',pt:'settings',lg:'settings',fl:'bulk',us:'admin'};
+  var PERMS=[['update','Update'],['pk','Packet'],['nw','Network'],['tm','Time'],['fl','Fleet DB'],['pt','VTMS Portal'],['lg','Logs'],['us','Users']];
   var $=function(id){return document.getElementById(id)};
 
   /* ----- 3D scene (trucks built from CSS cuboids) ----- */
@@ -596,8 +737,12 @@ input[type=password]:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(8,
   function enter(pr){
     var admin=pr.role==='admin',list=pr.rights||[],P={};
     PERMS.forEach(function(x){P[x[0]]=admin||list.indexOf(x[0])>-1});
+    if(!admin){ /* old accounts: 'settings' = packet/network/time/portal/log, 'bulk' = fleet */
+      var gran=['pk','nw','tm','pt','lg','fl'].some(function(k){return P[k]});
+      if(list.indexOf('settings')>-1&&!gran)['pk','nw','tm','pt','lg'].forEach(function(k){P[k]=true});
+      if(list.indexOf('bulk')>-1)P.fl=true;
+    }
     document.body.classList.add('authed');
-
     if(!$('nkWho')){
       var pills=document.querySelector('.pills');
       var w=document.createElement('span');w.className='pill c';w.id='nkWho';pills.insertBefore(w,pills.firstChild);
@@ -606,55 +751,67 @@ input[type=password]:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(8,
       pills.appendChild(o);
     }
     $('nkWho').textContent=pr.username+(admin?' • Admin':'');
-
     var tabs=[].slice.call(document.querySelectorAll('#tabs .tab')),first=null;
-    tabs.forEach(function(t){
-      var need=MAP[t.dataset.tab],ok=need==='admin'?admin:!!P[need];
-      t.style.display=ok?'':'none';
-      if(ok&&!first)first=t;
-    });
+    tabs.forEach(function(t){var ok=!!P[t.dataset.tab];t.style.display=ok?'':'none';if(ok&&!first)first=t});
     $('cardSettings').style.display=first?'':'none';
     $('cardDispatch').style.display=P.update?'':'none';
     document.querySelector('.grid').classList.toggle('single',!P.update);
     if(first)first.click();
-    if(admin)renderUsers();
+    if(P.us)renderUsers();
   }
 
-  /* ----- Users tab (admin only) ----- */
+  /* ----- Users tab ----- */
   function injectUsersTab(){
     var tab=document.createElement('button');tab.type='button';tab.className='tab';tab.dataset.tab='us';tab.textContent='Users';
     $('tabs').appendChild(tab);
     var pane=document.createElement('div');pane.className='pane';pane.id='pane-us';pane.style.display='none';
     var perms=PERMS.map(function(p){return '<label class="chk"><input type="checkbox" id="nkP_'+p[0]+'"> '+p[1]+'</label>'}).join('');
     pane.innerHTML='<div class="usgrid"><div>'+
-      '<div class="f" style="margin-bottom:14px"><label for="nkNewUser">New sub-user</label><input type="text" id="nkNewUser" placeholder="Username" autocomplete="off"></div>'+
-      '<div class="f" style="margin-bottom:14px"><label for="nkNewPass">Password</label><input type="password" id="nkNewPass" placeholder="At least 6 characters" autocomplete="new-password"></div>'+
-      '<label>Rights</label><div class="nk-perms">'+perms+'</div>'+
+      '<div class="nk-seg"><button type="button" class="on" id="nkM1">Single user</button><button type="button" id="nkM2">Multiple users</button></div>'+
+      '<div id="nkOne"><div class="f" style="margin-bottom:14px"><label for="nkNewUser">Username</label><input type="text" id="nkNewUser" placeholder="Username" autocomplete="off"></div>'+
+      '<div class="f" style="margin-bottom:14px"><label for="nkNewPass">Password</label><input type="password" id="nkNewPass" placeholder="At least 6 characters" autocomplete="new-password"></div></div>'+
+      '<div id="nkMany" style="display:none"><div class="f" style="margin-bottom:14px"><label for="nkBulk">Users (one per line: username,password)</label><textarea id="nkBulk" placeholder="rahul,pass1234&#10;amit,pass5678&#10;neha,pass9012"></textarea></div></div>'+
+      '<label>Rights (same for all users created now)</label><div class="nk-perms">'+perms+'</div>'+
+      '<div style="display:flex;gap:8px;margin:10px 0 14px"><button type="button" class="nk-mini" id="nkAll">Select all</button><button type="button" class="nk-mini" id="nkNone">Clear</button></div>'+
       '<button type="button" class="btn btn-violet" id="nkCreate">Create user</button>'+
       '<div class="hint" id="nkHint"></div></div>'+
-      '<div><div class="tbl-wrap"><table><thead><tr><th>User</th><th>Settings</th><th>Update</th><th>Bulk upload</th><th></th></tr></thead><tbody id="nkUserBody"></tbody></table></div></div></div>';
+      '<div><div class="tbl-wrap"><table class="nk-sub"><thead><tr><th>User</th>'+PERMS.map(function(p){return '<th>'+p[1]+'</th>'}).join('')+'<th></th></tr></thead><tbody id="nkUserBody"></tbody></table></div></div></div>';
     $('pane-lg').parentNode.appendChild(pane);
+    var many=false;
+    function mode(m){many=m;$('nkM1').classList.toggle('on',!m);$('nkM2').classList.toggle('on',m);$('nkOne').style.display=m?'none':'';$('nkMany').style.display=m?'':'none';$('nkCreate').textContent=m?'Create all users':'Create user'}
+    $('nkM1').onclick=function(){mode(false)};$('nkM2').onclick=function(){mode(true)};
+    function setAll(v){PERMS.forEach(function(x){$('nkP_'+x[0]).checked=v})}
+    $('nkAll').onclick=function(){setAll(true)};$('nkNone').onclick=function(){setAll(false)};
     $('nkCreate').onclick=function(){
-      var n=$('nkNewUser').value.trim(),p=$('nkNewPass').value,hint=$('nkHint'),btn=$('nkCreate');
+      var hint=$('nkHint'),btn=$('nkCreate'),items=[],bad=null;
       hint.className='hint warn';
-      if(!/^[A-Za-z0-9_.-]{3,30}$/.test(n)){hint.textContent='Username: 3–30 letters, numbers, . _ -';return}
-      if(p.length<6){hint.textContent='Password must be at least 6 characters.';return}
+      if(many){
+        $('nkBulk').value.split(/\n/).forEach(function(l){l=l.trim();if(!l)return;var m=l.split(/[,\t ]+/);items.push({n:(m[0]||'').trim(),p:(m[1]||'').trim()})});
+        if(!items.length){hint.textContent='Add at least one line: username,password';return}
+      }else items.push({n:$('nkNewUser').value.trim(),p:$('nkNewPass').value});
+      items.forEach(function(it){if(bad)return;
+        if(!/^[A-Za-z0-9_.-]{3,30}$/.test(it.n))bad='Username "'+it.n+'": 3–30 letters, numbers, . _ -';
+        else if(it.p.length<6)bad='Password for "'+it.n+'" must be at least 6 characters.'});
+      if(bad){hint.textContent=bad;return}
       var rights=PERMS.filter(function(x){return $('nkP_'+x[0]).checked}).map(function(x){return x[0]});
-      btn.disabled=true;hint.className='hint';hint.textContent='Creating…';
-      window.nkCall({action:'create',username:n,password:p,rights:rights}).then(function(er){
+      btn.disabled=true;hint.className='hint';
+      var done=0,fails=[];
+      items.reduce(function(pr,it,i){return pr.then(function(){
+        hint.textContent='Creating '+(i+1)+' / '+items.length+'…';
+        return window.nkCall({action:'create',username:it.n,password:it.p,rights:rights}).then(function(er){if(er)fails.push(it.n+': '+er);else done++})});
+      },Promise.resolve()).then(function(){
         btn.disabled=false;
-        if(er){hint.className='hint warn';hint.textContent=er;return}
-        $('nkNewUser').value='';$('nkNewPass').value='';
-        PERMS.forEach(function(x){$('nkP_'+x[0]).checked=false});
-        hint.className='hint ok';hint.textContent='✔ User "'+n+'" created.';renderUsers();
+        if(done){$('nkNewUser').value='';$('nkNewPass').value='';if(!fails.length)$('nkBulk').value='';setAll(false);renderUsers()}
+        hint.className='hint '+(fails.length?'warn':'ok');
+        hint.textContent=(done?'✔ '+done+' user(s) created. ':'')+fails.join(' | ');
       });
     };
   }
   function renderUsers(){
-    var body=$('nkUserBody');
+    var body=$('nkUserBody'),n=PERMS.length+2;
     window.sb.from('profiles').select('*').order('username').then(function(q){
       body.innerHTML='';
-      if(q.error){body.innerHTML='<tr><td colspan="5">Could not load users: '+q.error.message+'</td></tr>';return}
+      if(q.error){body.innerHTML='<tr><td colspan="'+n+'">Could not load users: '+q.error.message+'</td></tr>';return}
       q.data.forEach(function(u){
         var tr=document.createElement('tr'),td;
         td=document.createElement('td');td.textContent=u.username+(u.role==='admin'?' (admin)':'');tr.appendChild(td);
@@ -1058,6 +1215,9 @@ input[type=password]:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(8,
   $('imei').addEventListener('input', lookupImei);
 
   loadFleet(); renderFleet(); loadSavedState();
+  // Target IP is fixed — only the port can be edited
+  const FIXED_IP = '103.234.162.150';
+  $('targetIp').value = FIXED_IP; $('targetIp').readOnly = true; $('targetIp').title = 'Fixed IP';
 </script>
 </body>
 </html>
