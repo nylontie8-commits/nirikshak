@@ -1043,9 +1043,11 @@ input[type=password]:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(8,
       timeout: 4
     };
     if (gp) {
+      const gpBody = buildGpcbBody(vehicleNo, imei, parseFloat($('latitude').value), parseFloat($('longitude').value), packetsSentCount + 1);
       payload = {
         action: 'send', mode: 'raw', format: 'gpcb', server: 'GPCB',
         vehicle_no: vehicleNo, imei: imei, target_ip: GPCB_IP, target_port: GPCB_PORT,
+        raw_packet: gpBody, raw_packet_string: gpBody, raw_string: gpBody, packet: gpBody, raw: gpBody,
         raw_packet_body: buildGpcbBody(vehicleNo, imei, parseFloat($('latitude').value), parseFloat($('longitude').value), packetsSentCount + 1),
         append_checksum: true, hmac_key: $('hmacKey').value.trim(), frame_no: packetsSentCount + 1, send_lgn: 0, timeout: 4
       };
